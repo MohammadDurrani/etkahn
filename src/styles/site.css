@@ -246,3 +246,71 @@ p.project-website { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Visual overhaul: hero atmosphere + service bento ===== */
+.home-hero { position: relative; isolation: isolate; }
+.home-hero::before { content: ''; position: absolute; z-index: -1; inset: -10% -8% -4% 30%; background: radial-gradient(closest-side, #8bbb9445, transparent 72%); filter: blur(20px); pointer-events: none; }
+.home-hero::after { content: ''; position: absolute; z-index: -1; inset: 0 -6vw; opacity: .5; mix-blend-mode: multiply; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .06 0 0 0 0 .15 0 0 0 0 .11 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); mask-image: linear-gradient(#000, transparent 85%); }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 99px; background: #fefefa99; }
+.hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: #3d9a5f; box-shadow: 0 0 0 3px #3d9a5f26; }
+.system-diagram { box-shadow: 0 30px 80px -30px #0b241b88, inset 0 1px 0 #ffffff14; }
+.layer-hit { cursor: pointer; transition: fill .2s ease; }
+.layer-hit:hover { fill: #fff; }
+
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 4vw, 52px); }
+.b-2 { grid-column: span 2; } .b-3 { grid-column: span 3; } .b-4 { grid-column: span 4; }
+.bento-card { --mx: 50%; --my: 0px; position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 380px; padding: clamp(20px, 2vw, 28px); overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: linear-gradient(180deg, var(--white), #f3f6ee); transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.bento-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(320px circle at var(--mx) var(--my), #8bbb9438, transparent 65%); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.bento-card:hover, .bento-card.is-linked { border-color: #7aa886; transform: translateY(-3px); box-shadow: 0 24px 50px -28px #0b241b66; }
+.bento-card:hover::before, .bento-card.is-linked::before { opacity: 1; }
+.bento-card h3 { margin-top: auto; font-size: clamp(22px, 2vw, 29px); }
+.bento-card p { color: var(--muted); max-width: 34em; }
+.bento-outcome { font: 500 .71rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--forest); padding-top: 12px; border-top: 1px dashed var(--rule); }
+.bento-card > .arrow { position: absolute; top: 22px; right: 22px; color: var(--forest); transition: transform .2s ease; }
+.bento-card:hover > .arrow { transform: translate(2px, -2px); }
+.bento-art { position: relative; flex: 1; min-height: 130px; display: grid; place-items: center; color: var(--forest); }
+.bento-art b, .bento-art i { display: block; }
+
+.art-browser { position: relative; width: min(100%, 300px); border: 1px solid #b9c9bb; border-radius: 8px; background: var(--white); overflow: hidden; box-shadow: 0 14px 30px -20px #0b241b88; }
+.art-browser .bar { display: flex; gap: 5px; padding: 8px 10px; border-bottom: 1px solid var(--rule); background: #eef3ea; }
+.art-browser .bar i { width: 7px; height: 7px; border-radius: 50%; background: #c3d1c5; }
+.art-browser .page { padding: 14px; display: grid; gap: 7px; }
+.art-browser b { border-radius: 3px; background: #dbe6dc; height: 7px; }
+.art-browser .h { height: 14px; width: 62%; background: var(--forest); opacity: .85; }
+.art-browser .p.s { width: 70%; }
+.art-browser .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 6px; }
+.art-browser .row b { height: 34px; background: #cfe0d2; }
+.art-browser .phone { position: absolute; right: 10px; bottom: -22px; width: 74px; padding: 10px 8px; display: grid; gap: 6px; border: 1px solid #b9c9bb; border-radius: 12px; background: var(--white); box-shadow: 0 12px 24px -12px #0b241b99; transition: transform .35s ease; }
+.bento-card:hover .phone { transform: translateY(-14px); }
+
+.art-morph { display: flex; align-items: center; gap: 14px; }
+.art-morph .sheet { display: grid; grid-template-columns: repeat(4, 22px); gap: 3px; transition: opacity .3s ease; }
+.art-morph .sheet b { height: 11px; border-radius: 2px; background: #cbd9cd; transform: rotate(calc((var(--i) - 6) * 1.5deg)); transition: transform .45s ease; }
+.bento-card:hover .sheet b { transform: none; background: #bcd1c0; }
+.art-morph .arrow-mid { width: 22px; opacity: .6; }
+.art-morph .dash { display: flex; align-items: flex-end; gap: 6px; height: 84px; padding: 8px; border: 1px solid #b9c9bb; border-radius: 8px; background: var(--white); }
+.art-morph .dash b { width: 14px; height: 18%; border-radius: 3px 3px 0 0; background: linear-gradient(var(--sage), var(--forest)); transition: height .6s cubic-bezier(.2, .8, .2, 1); }
+.bento-card:hover .dash b, .bento-card.in .dash b { height: var(--h); }
+
+.art-flow { display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 8px; width: 100%; max-width: 440px; }
+.art-flow .node { padding: 8px 12px; border: 1px solid #b9c9bb; border-radius: 7px; background: var(--white); font: 500 .72rem var(--mono); }
+.art-flow .node.hot { background: var(--forest); color: var(--white); border-color: var(--forest); }
+.art-flow .wire { position: relative; height: 1px; background: repeating-linear-gradient(90deg, #8bbb94 0 4px, transparent 4px 8px); }
+.art-flow .wire i { position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: #3d9a5f; box-shadow: 0 0 10px #3d9a5f; animation: pulse 2.4s ease-in-out infinite; }
+.art-flow .wire:nth-of-type(2) i { animation-delay: 1.2s; }
+@keyframes pulse { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0; } }
+.art-flow .log { grid-column: 1 / -1; list-style: none; margin-top: 10px; padding: 10px 12px; border-radius: 7px; background: var(--deep); color: #c3e6b1; font: 400 .68rem/1.8 var(--mono); }
+
+.art-status { list-style: none; display: grid; gap: 9px; font: 500 .74rem var(--mono); }
+.art-status li { display: flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid #c4d3c6; border-radius: 7px; background: var(--white); }
+.art-status i { width: 7px; height: 7px; border-radius: 50%; background: #3d9a5f; }
+
+html.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease var(--d, 0ms), transform .6s ease var(--d, 0ms), border-color .25s ease, box-shadow .25s ease; }
+html.js [data-reveal].in { opacity: 1; transform: none; }
+html.js .bento-card.in:hover { transform: translateY(-3px); }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: 1fr; }
+  .b-2, .b-3, .b-4 { grid-column: auto; }
+  .bento-card { min-height: 0; }
+}
