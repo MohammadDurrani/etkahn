@@ -168,6 +168,8 @@ ol, ul { margin: 0; padding: 0; }
 .work-entry dl > div { display: grid; grid-template-columns: 78px 1fr; gap: 8px; border-top: 1px solid var(--rule); padding-block: 9px; }
 .work-entry dt { font-size: .9rem; font-weight: 600; }
 .work-entry dd { color: var(--muted); }
+.project-website { margin-top: 15px; font-size: .9rem; overflow-wrap: anywhere; }
+p.project-website { color: var(--muted); }
 .portfolio-note { border-top: 1px solid var(--rule); padding-top: 14px; }
 
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 34px clamp(35px, 7vw, 106px); padding-block: clamp(49px, 6vw, 96px) var(--section); }

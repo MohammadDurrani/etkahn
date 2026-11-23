@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
 import Closing from '../components/Closing.astro';
+import Arrow from '../components/Arrow.astro';
 import { projects } from '../data/projects';
 ---
 <Site title="Selected Work — Etkahn" description="Explore selected Etkahn projects, including Pankaj Mishra’s author website, Aureon Hub, and Goldfinch Construction.">
@@ -21,6 +22,15 @@ import { projects } from '../data/projects';
             {project.approach && <div><dt>Approach</dt><dd>{project.approach}</dd></div>}
             {project.result && <div><dt>Result</dt><dd>{project.result}</dd></div>}
           </dl>}
+          {project.website && (
+            project.websiteUnavailable ? (
+              <p class="project-website">{new URL(project.website).hostname} (currently unavailable)</p>
+            ) : (
+              <a class="text-link project-website" href={project.website} aria-label={`Visit ${project.name} website`}>
+                {new URL(project.website).hostname} <Arrow />
+              </a>
+            )
+          )}
         </div>
       </article>
     ))}

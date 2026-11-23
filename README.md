@@ -35,7 +35,7 @@ media: {
 },
 ```
 
-Static images can use WebP, AVIF, JPEG, or PNG. Use `srcset` and `sizes` if you have multiple image widths. With no media entry, the project displays its own typographic artwork. The Pankaj Mishra screenshot comes from the approved project record in the previous Etkahn checkout. Aureon Hub and Goldfinch Construction need approved media and confirmation of the scope and delivery details before expanding their entries.
+Static images can use WebP, AVIF, JPEG, or PNG. Use `srcset` and `sizes` if you have multiple image widths. With no media entry, the project displays its own typographic artwork. The Pankaj Mishra screenshot comes from the approved project record in the previous Etkahn checkout. Aureon Hub’s homepage screenshot was captured from its live website. Aureon Hub and Goldfinch Construction use owner-provided case study details; Goldfinch still needs approved media. Project website links appear on the Work page; set `websiteUnavailable` to display a domain as plain text with an availability note.
 
 ## Contact delivery
 
