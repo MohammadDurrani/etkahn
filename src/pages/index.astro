@@ -5,6 +5,7 @@ import Closing from '../components/Closing.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
 import SystemDiagram from '../components/SystemDiagram.astro';
 import ServiceBento from '../components/ServiceBento.astro';
+import '../styles/overhaul.css';
 import { projects } from '../data/projects';
 import { services } from '../data/site';
 
@@ -17,7 +18,6 @@ const approach = [
 <Site title="Etkahn — Independent Software & Technology Studio" description="Etkahn builds websites and custom software, connects systems, and repairs existing technology. An independent studio based in Pakistan.">
   <section class="home-hero wrap">
     <div class="hero-copy">
-      <p class="micro hero-eyebrow"><span class="dot"></span>Independent software studio · Pakistan</p>
       <h1>Technology that <em>fits the way you work.</em></h1>
       <p class="lead">We build websites and software, improve the systems you rely on, and connect the tools that keep your work moving.</p>
       <div class="hero-actions">
@@ -44,7 +44,7 @@ const approach = [
       </div>
       <div class="project-grid">
         {projects.map((project) => (
-          <article class="project-card">
+          <article class="project-card" data-reveal>
             <a href={`/work#${project.id}`} aria-label={`View ${project.name}`}>
               <ProjectMedia project={project} preview />
               <div class="project-meta"><h3>{project.name}</h3><Arrow /></div>
@@ -61,8 +61,8 @@ const approach = [
       <h2>How we <em>work.</em></h2>
       <a href="/about" class="text-link">Get to know the studio <Arrow /></a>
     </div>
-    <ol class="approach-grid" role="list">
-      {approach.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
+    <ol class="approach-grid steps" role="list">
+      {approach.map((step, i) => <li data-reveal><span class="step-n">0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
     </ol>
   </section>
 

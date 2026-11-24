@@ -57,7 +57,7 @@ const layout: Record<string, { layer: string; span: string; label: string }> = {
   })}
 </div>
 <script>
-  const cards = document.querySelectorAll<HTMLElement>('.bento-card');
+  const cards = document.querySelectorAll<HTMLElement>('.bento-card, .project-card');
   const layerEls = document.querySelectorAll<SVGElement>('.diagram-label text');
   const layers = ['interfaces', 'workflows', 'infrastructure'];
   const light = (layer: string | null) =>

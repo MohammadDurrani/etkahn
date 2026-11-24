@@ -1,0 +1,46 @@
+/* Visual overhaul, pass 2: selected work, process, closing (home page) */
+
+/* Selected work */
+.work-band { position: relative; background: linear-gradient(#e8eee4, #eff3ea); border-block: 1px solid var(--rule); }
+.work-band::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(#0b241b0d 1px, transparent 1px), linear-gradient(90deg, #0b241b0d 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(#000, transparent 70%); }
+.work-band > .wrap { position: relative; }
+.work-band .project-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.work-band .project-card { --mx: 50%; --my: 0px; position: relative; grid-column: span 2; overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.work-band .project-card:first-child { grid-column: span 4; grid-row: span 2; }
+.work-band .project-card::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(340px circle at var(--mx) var(--my), #8bbb9433, transparent 65%); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.work-band .project-card:hover { border-color: #7aa886; box-shadow: 0 26px 54px -30px #0b241b77; }
+.work-band .project-card:hover::before { opacity: 1; }
+.work-band .project-card > a { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 14px 14px 22px; }
+.work-band .project-card > a > :first-child { overflow: hidden; border-radius: 9px; }
+.work-band .project-card img, .work-band .project-card video { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.work-band .project-card:hover img, .work-band .project-card:hover video { transform: scale(1.035); }
+.work-band .project-meta, .work-band .project-card p { padding-inline: 8px; }
+.work-band .project-card p { color: var(--muted); }
+
+/* How we work */
+.approach-grid.steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; counter-reset: none; }
+.approach-grid.steps::before { content: ''; position: absolute; top: 49px; left: 6%; right: 6%; height: 1px; background: linear-gradient(90deg, var(--sage), var(--forest), var(--sage)); transform-origin: left; }
+.approach-grid.steps li { position: relative; padding: clamp(22px, 2.2vw, 32px); border: 1px solid var(--rule); border-radius: 14px; background: linear-gradient(180deg, var(--white), #f3f6ee); }
+.approach-grid.steps li > * { position: relative; }
+.step-n { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 26px; border: 1px solid var(--sage); border-radius: 50%; background: var(--paper); color: var(--forest); font: 500 .8rem var(--mono); letter-spacing: .05em; box-shadow: 0 0 0 7px var(--paper); position: relative; z-index: 1; }
+.approach-grid.steps li:hover .step-n { background: var(--forest); color: var(--white); border-color: var(--forest); }
+.approach-grid.steps h3 { margin-bottom: 8px; }
+.approach-grid.steps p { color: var(--muted); }
+html.js .approach-grid.steps::before { transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1) .15s; }
+html.js .approach-grid.steps:has(li.in)::before { transform: scaleX(1); }
+
+/* Closing */
+.closing { position: relative; overflow: hidden; }
+.closing::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(#d5e8ca30 1px, transparent 1.5px); background-size: 26px 26px; mask-image: radial-gradient(ellipse at 80% 20%, #000, transparent 70%); }
+.closing::after { content: ''; position: absolute; right: -8%; top: -40%; width: 46vw; height: 46vw; border-radius: 50%; background: radial-gradient(closest-side, #8bbb9433, transparent); pointer-events: none; }
+.closing-inner { position: relative; z-index: 1; }
+.closing h2 { font-size: clamp(34px, 5vw, 72px); line-height: 1.02; }
+.closing .button-light { box-shadow: 0 0 0 0 #d5e8ca55; transition: box-shadow .3s ease, background-color .2s ease; }
+.closing .button-light:hover { box-shadow: 0 0 0 7px #d5e8ca26; }
+
+@media (max-width: 900px) {
+  .work-band .project-grid, .approach-grid.steps { grid-template-columns: 1fr; }
+  .work-band .project-card, .work-band .project-card:first-child { grid-column: auto; grid-row: auto; }
+  .approach-grid.steps::before { display: none; }
+  .closing-inner { flex-direction: column; align-items: flex-start; }
+}
