@@ -42,7 +42,7 @@ const short: Record<string, { name: string; need: string }> = {
           <h2>{s.title}</h2>
           <p class="svc-problem">{s.problem}</p>
           <p class="svc-outcome"><span>Outcome</span>{s.outcome}</p>
-          <a class="text-link" href="/contact">Talk to us about this <Arrow /></a>
+          <a class="text-link" href={`/contact?service=${s.id}`}>Talk to us about this <Arrow /></a>
         </div>
         <div class="svc-side">
           <div class="svc-art" aria-hidden="true"><div class="art-scale"><ServiceArt id={s.id} /></div></div>
