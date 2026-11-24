@@ -1,0 +1,34 @@
+---
+const { id } = Astro.props;
+---
+{id === 'websites' && (
+  <div class="art-browser">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="page"><b class="h"></b><b class="p"></b><b class="p s"></b><div class="row"><b></b><b></b><b></b></div></div>
+    <div class="phone"><b class="h"></b><b class="p"></b><b class="p s"></b></div>
+  </div>
+)}
+{id === 'software' && (
+  <div class="art-morph">
+    <div class="sheet">{Array.from({ length: 12 }).map((_, i) => <b style={`--i:${i}`}></b>)}</div>
+    <svg viewBox="0 0 24 24" class="arrow-mid"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <div class="dash">{[46, 72, 58, 90, 66].map((h) => <b style={`--h:${h}%`}></b>)}</div>
+  </div>
+)}
+{id === 'integrations' && (
+  <div class="art-flow">
+    <span class="node">CRM</span>
+    <span class="wire"><i></i></span>
+    <span class="node hot">Sync</span>
+    <span class="wire"><i></i></span>
+    <span class="node">Invoices</span>
+    <ul class="log"><li>record 4281 → synced</li><li>invoice #118 → created</li><li>report → sent</li></ul>
+  </div>
+)}
+{id === 'support' && (
+  <ul class="art-status">
+    <li><i></i>Backups verified</li>
+    <li><i></i>Dependencies updated</li>
+    <li><i></i>Uptime monitored</li>
+  </ul>
+)}

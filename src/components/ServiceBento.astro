@@ -1,5 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
+import ServiceArt from './ServiceArt.astro';
 import { services } from '../data/site';
 
 const layout: Record<string, { layer: string; span: string; label: string }> = {
@@ -15,39 +16,7 @@ const layout: Record<string, { layer: string; span: string; label: string }> = {
     return (
       <a class={`bento-card ${l.span}`} href={`/services#${s.id}`} data-layer={l.layer} data-reveal>
         <span class="micro">{l.label}</span>
-        <div class="bento-art" aria-hidden="true">
-          {s.id === 'websites' && (
-            <div class="art-browser">
-              <div class="bar"><i></i><i></i><i></i></div>
-              <div class="page"><b class="h"></b><b class="p"></b><b class="p s"></b><div class="row"><b></b><b></b><b></b></div></div>
-              <div class="phone"><b class="h"></b><b class="p"></b><b class="p s"></b></div>
-            </div>
-          )}
-          {s.id === 'software' && (
-            <div class="art-morph">
-              <div class="sheet">{Array.from({ length: 12 }).map((_, i) => <b style={`--i:${i}`}></b>)}</div>
-              <svg viewBox="0 0 24 24" class="arrow-mid"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-              <div class="dash">{[46, 72, 58, 90, 66].map((h) => <b style={`--h:${h}%`}></b>)}</div>
-            </div>
-          )}
-          {s.id === 'integrations' && (
-            <div class="art-flow">
-              <span class="node">CRM</span>
-              <span class="wire"><i></i></span>
-              <span class="node hot">Sync</span>
-              <span class="wire"><i></i></span>
-              <span class="node">Invoices</span>
-              <ul class="log"><li>record 4281 → synced</li><li>invoice #118 → created</li><li>report → sent</li></ul>
-            </div>
-          )}
-          {s.id === 'support' && (
-            <ul class="art-status">
-              <li><i></i>Backups verified</li>
-              <li><i></i>Dependencies updated</li>
-              <li><i></i>Uptime monitored</li>
-            </ul>
-          )}
-        </div>
+        <div class="bento-art" aria-hidden="true"><ServiceArt id={s.id} /></div>
         <h3>{s.title}</h3>
         <p>{s.summary}</p>
         <span class="bento-outcome">{s.outcome}</span>
@@ -57,18 +26,13 @@ const layout: Record<string, { layer: string; span: string; label: string }> = {
   })}
 </div>
 <script>
-  const cards = document.querySelectorAll<HTMLElement>('.bento-card, .project-card');
+  const cards = document.querySelectorAll<HTMLElement>('.bento-card');
   const layerEls = document.querySelectorAll<SVGElement>('.diagram-label text');
   const layers = ['interfaces', 'workflows', 'infrastructure'];
   const light = (layer: string | null) =>
     cards.forEach((c) => c.classList.toggle('is-linked', !!layer && c.dataset.layer === layer));
 
   cards.forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
     card.addEventListener('pointerenter', () => light(card.dataset.layer ?? null));
     card.addEventListener('pointerleave', () => light(null));
   });
@@ -77,14 +41,5 @@ const layout: Record<string, { layer: string; span: string; label: string }> = {
     el.classList.add('layer-hit');
     el.addEventListener('pointerenter', () => light(layers[i]));
     el.addEventListener('pointerleave', () => light(null));
-  });
-
-  document.documentElement.classList.add('js');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
-    (el as HTMLElement).style.setProperty('--d', `${(i % 4) * 70}ms`);
-    io.observe(el);
   });
 </script>
