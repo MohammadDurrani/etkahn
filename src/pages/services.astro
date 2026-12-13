@@ -1,21 +1,78 @@
 ---
 import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
 import Closing from '../components/Closing.astro';
-import { services } from '../data/site';
+import ServiceArt from '../components/ServiceArt.astro';
+import Fx from '../components/Fx.astro';
+import { services, process } from '../data/site';
+import '../styles/overhaul.css';
+import '../styles/services.css';
+
+const short: Record<string, { name: string; need: string }> = {
+  websites: { name: 'Websites', need: 'Our website needs work' },
+  software: { name: 'Software', need: 'We run on spreadsheets' },
+  integrations: { name: 'Integrations', need: 'The same data gets typed twice' },
+  support: { name: 'Support', need: 'Something is broken or neglected' },
+};
 ---
 <Site title="Services — Etkahn" description="Website design and development, custom software, integrations and automation, and technical repairs and support from Etkahn.">
-  <section class="page-hero dark">
+  <section class="page-hero dark svc-hero">
     <div class="wrap page-hero-inner">
       <div class="page-heading"><h1>Build, connect,<br /> <em>and improve.</em></h1><p class="lead">A new website, a tool your team is missing, or a system that needs attention. Start with the problem you want to solve.</p></div>
+      <ul class="jump" role="list">
+        {services.map((s, i) => (
+          <li><a href={`#${s.id}`}><span>0{i + 1}</span>{short[s.id].need}<Arrow /></a></li>
+        ))}
+      </ul>
     </div>
   </section>
-  <div class="wrap service-details">
-    {services.map((service) => (
-      <section id={service.id} class="service-detail">
-        <div class="service-problem"><h2>{service.title}</h2><p>{service.problem}</p></div>
-        <div class="service-offer"><ul role="list">{service.offer.map((item) => <li>{item}</li>)}</ul><p class="service-outcome">{service.outcome}</p></div>
+
+  <nav class="svc-nav" aria-label="Services">
+    <div class="wrap">
+      {services.map((s) => <a href={`#${s.id}`} data-target={s.id}>{short[s.id].name}</a>)}
+      <a class="svc-nav-cta" href="/contact">Get a quote <Arrow /></a>
+    </div>
+  </nav>
+
+  <div class="wrap svc-list">
+    {services.map((s, i) => (
+      <section id={s.id} class="svc" data-reveal>
+        <div class="svc-copy">
+          <span class="micro">0{i + 1} / {short[s.id].name}</span>
+          <h2>{s.title}</h2>
+          <p class="svc-problem">{s.problem}</p>
+          <p class="svc-outcome"><span>Outcome</span>{s.outcome}</p>
+          <a class="text-link" href={`/contact?service=${s.id}`}>Talk to us about this <Arrow /></a>
+        </div>
+        <div class="svc-side">
+          <div class="svc-art" aria-hidden="true"><div class="art-scale"><ServiceArt id={s.id} /></div></div>
+          <ul class="svc-offer" role="list">{s.offer.map((item) => <li>{item}</li>)}</ul>
+        </div>
       </section>
     ))}
   </div>
+
+  <section class="section wrap process">
+    <div class="process-intro">
+      <h2>How we <em>work.</em></h2>
+      <p class="lead">Five stages, from the first conversation to ongoing support.</p>
+    </div>
+    <ol class="process-steps" role="list">
+      {process.map((p, i) => (
+        <li data-reveal><span class="step-n">0{i + 1}</span><div><h3>{p.title}</h3><p>{p.detail}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
   <Closing title="Start with" accent="the problem." description="Tell us what’s getting in your way. We can work out the technical options together." label="Get a quote" />
+  <Fx />
+  <script>
+    const links = document.querySelectorAll<HTMLAnchorElement>('.svc-nav a[data-target]');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.dataset.target === e.target.id));
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    document.querySelectorAll('.svc').forEach((el) => spy.observe(el));
+  </script>
 </Site>

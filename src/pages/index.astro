@@ -4,6 +4,9 @@ import Arrow from '../components/Arrow.astro';
 import Closing from '../components/Closing.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
 import SystemDiagram from '../components/SystemDiagram.astro';
+import ServiceBento from '../components/ServiceBento.astro';
+import Fx from '../components/Fx.astro';
+import '../styles/overhaul.css';
 import { projects } from '../data/projects';
 import { services } from '../data/site';
 
@@ -26,22 +29,12 @@ const approach = [
     <SystemDiagram />
   </section>
 
-  <section class="section wrap editorial-split">
-    <div class="section-intro">
+  <section class="section wrap">
+    <div class="section-head">
       <h2>What we <em>do.</em></h2>
-      <p class="lead">From a new website to a stubborn technical problem, we find the approach that fits the work.</p>
       <a href="/services" class="text-link">Explore our services <Arrow /></a>
     </div>
-    <ul class="service-index" role="list">
-      {services.map((service) => (
-        <li>
-          <a href={`/services#${service.id}`}>
-            <div><h3>{service.title}</h3><p>{service.summary}</p></div>
-            <Arrow />
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ServiceBento />
   </section>
 
   <section class="section work-band">
@@ -52,7 +45,7 @@ const approach = [
       </div>
       <div class="project-grid">
         {projects.map((project) => (
-          <article class="project-card">
+          <article class="project-card" data-reveal>
             <a href={`/work#${project.id}`} aria-label={`View ${project.name}`}>
               <ProjectMedia project={project} preview />
               <div class="project-meta"><h3>{project.name}</h3><Arrow /></div>
@@ -69,10 +62,11 @@ const approach = [
       <h2>How we <em>work.</em></h2>
       <a href="/about" class="text-link">Get to know the studio <Arrow /></a>
     </div>
-    <ol class="approach-grid" role="list">
-      {approach.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
+    <ol class="approach-grid steps" role="list">
+      {approach.map((step, i) => <li data-reveal><span class="step-n">0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
     </ol>
   </section>
 
   <Closing title="Have a problem" accent="worth solving?" description="Tell us where things are getting stuck or what you want to build." />
+  <Fx />
 </Site>

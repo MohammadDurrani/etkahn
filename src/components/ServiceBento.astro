@@ -1,0 +1,45 @@
+---
+import Arrow from './Arrow.astro';
+import ServiceArt from './ServiceArt.astro';
+import { services } from '../data/site';
+
+const layout: Record<string, { layer: string; span: string; label: string }> = {
+  websites: { layer: 'interfaces', span: 'b-3', label: '01 / Interfaces' },
+  software: { layer: 'workflows', span: 'b-3', label: '02 / Workflows' },
+  integrations: { layer: 'workflows', span: 'b-4', label: '03 / Workflows' },
+  support: { layer: 'infrastructure', span: 'b-2', label: '04 / Infrastructure' },
+};
+---
+<div class="bento">
+  {services.map((s) => {
+    const l = layout[s.id];
+    return (
+      <a class={`bento-card ${l.span}`} href={`/services#${s.id}`} data-layer={l.layer} data-reveal>
+        <span class="micro">{l.label}</span>
+        <div class="bento-art" aria-hidden="true"><ServiceArt id={s.id} /></div>
+        <h3>{s.title}</h3>
+        <p>{s.summary}</p>
+        <span class="bento-outcome">{s.outcome}</span>
+        <Arrow />
+      </a>
+    );
+  })}
+</div>
+<script>
+  const cards = document.querySelectorAll<HTMLElement>('.bento-card');
+  const layerEls = document.querySelectorAll<SVGElement>('.diagram-label text');
+  const layers = ['interfaces', 'workflows', 'infrastructure'];
+  const light = (layer: string | null) =>
+    cards.forEach((c) => c.classList.toggle('is-linked', !!layer && c.dataset.layer === layer));
+
+  cards.forEach((card) => {
+    card.addEventListener('pointerenter', () => light(card.dataset.layer ?? null));
+    card.addEventListener('pointerleave', () => light(null));
+  });
+
+  layerEls.forEach((el, i) => {
+    el.classList.add('layer-hit');
+    el.addEventListener('pointerenter', () => light(layers[i]));
+    el.addEventListener('pointerleave', () => light(null));
+  });
+</script>

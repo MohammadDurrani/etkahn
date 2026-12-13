@@ -1,13 +1,18 @@
 ---
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
-import { email, otherService, services } from '../data/site';
+import { email, otherService, services, process } from '../data/site';
+import Fx from '../components/Fx.astro';
+import '../styles/pages.css';
 ---
 <Site title="Contact & Get a Quote — Etkahn" description="Tell Etkahn what you’re working on. Inquire about a website, custom software, integrations, automation, or technical support.">
   <section class="wrap contact-layout">
     <div class="contact-copy">
       <h1>Tell us what <em>you’re working on.</em></h1>
       <p class="lead">Whether you need something built, improved, connected, or repaired, we’d like to understand the problem.</p>
+      <ol class="next-steps" role="list" aria-label="What happens after you get in touch">
+        {process.slice(0, 3).map(({ title, detail }, i) => <li><span class="step-n">0{i + 1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}
+      </ol>
       <div class="contact-email"><a class="text-link" href={`mailto:${email}`}>{email} <Arrow /></a></div>
     </div>
     <div class="contact-sheet">
@@ -21,7 +26,7 @@ import { email, otherService, services } from '../data/site';
         <label for="service">What do you need help with? <span class="optional">Optional</span>
           <select id="service" name="service">
             <option value="">Choose a service</option>
-            {services.map(({ title }) => <option>{title}</option>)}
+            {services.map(({ id, title }) => <option data-id={id}>{title}</option>)}
             <option>{otherService}</option>
           </select>
         </label>
@@ -36,6 +41,15 @@ import { email, otherService, services } from '../data/site';
     </div>
   </section>
 </Site>
+<Fx />
+<script>
+  const wanted = new URLSearchParams(location.search).get('service');
+  const picker = document.querySelector<HTMLSelectElement>('#service');
+  if (wanted && picker) {
+    const match = [...picker.options].find((o) => o.dataset.id === wanted);
+    if (match) picker.value = match.value;
+  }
+</script>
 <script>
   const form = document.querySelector<HTMLFormElement>('#inquiry');
   const project = document.querySelector<HTMLTextAreaElement>('#project');

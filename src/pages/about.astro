@@ -3,7 +3,11 @@ import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
 import Mark from '../components/Mark.astro';
 import Closing from '../components/Closing.astro';
+import Fx from '../components/Fx.astro';
 import { process } from '../data/site';
+import '../styles/overhaul.css';
+import '../styles/services.css';
+import '../styles/pages.css';
 
 const values = [
   { title: 'Solve the right problem.', detail: 'We look at the work, the people doing it, and what’s getting in their way before we recommend a solution.' },
@@ -20,18 +24,18 @@ const values = [
   </section>
 
   <section class="section values-band">
-    <div class="wrap editorial-split">
+    <div class="wrap values-wrap">
       <h2>Standards we<br /><em>work by.</em></h2>
-      <ul class="values-list" role="list">
-        {values.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+      <ul class="values-grid" role="list">
+        {values.map(({ title, detail }, i) => <li class="value-card" data-reveal><span class="micro">0{i + 1}</span><h3>{title}</h3><p>{detail}</p></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="section wrap editorial-split process-section">
-    <div class="section-intro"><h2>From first call<br /> <em>to handover.</em></h2><p class="lead">At each stage, you know what we’re working on, what decisions are open, and what happens next.</p></div>
-    <ol class="timeline" role="list">
-      {process.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+  <section class="section wrap process">
+    <div class="process-intro"><h2>From first call<br /> <em>to handover.</em></h2><p class="lead">At each stage, you know what we’re working on, what decisions are open, and what happens next.</p></div>
+    <ol class="process-steps" role="list">
+      {process.map(({ title, detail }, i) => <li data-reveal><span class="step-n">0{i + 1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}
     </ol>
   </section>
 
@@ -42,4 +46,5 @@ const values = [
     </div>
   </section>
   <Closing title="Let’s talk about" accent="what you need." description="Share what you’re trying to achieve and what’s getting in the way." label="Get a quote" />
+  <Fx />
 </Site>
