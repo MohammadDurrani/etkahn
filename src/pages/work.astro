@@ -2,39 +2,37 @@
 import Site from '../layouts/Site.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
 import Closing from '../components/Closing.astro';
-import Arrow from '../components/Arrow.astro';
+import Fx from '../components/Fx.astro';
 import { projects } from '../data/projects';
+import '../styles/overhaul.css';
+import '../styles/pages.css';
 ---
 <Site title="Selected Work — Etkahn" description="Explore selected Etkahn projects, including Pankaj Mishra’s author website, Aureon Hub, and Goldfinch Construction.">
-  <section class="wrap work-hero">
+  <section class="wrap work-hero work-hero-glow">
     <div class="page-heading"><h1>Selected <em>work.</em></h1><p class="lead">Three projects from the studio, from an author website rebuild to work with businesses in engineering and construction.</p></div>
+    <ul class="jump-light" role="list">
+      {projects.map((p, i) => <li><a href={`#${p.id}`}><span>0{i + 1}</span>{p.name}</a></li>)}
+    </ul>
   </section>
 
   <div class="wrap work-list">
-    {projects.map((project) => (
-      <article id={project.id} class="work-entry">
-        <ProjectMedia project={project} />
-        <div class="work-entry-copy">
+    {projects.map((project, i) => (
+      <article id={project.id} class="case" data-reveal>
+        <div class="case-media"><ProjectMedia project={project} /></div>
+        <div class="case-copy">
+          <span class="micro">0{i + 1}</span>
           <h2>{project.name}</h2>
           <p class="lead">{project.summary}</p>
-          {(project.challenge || project.approach || project.result) && <dl>
+          {(project.challenge || project.approach || project.result) && <dl class="case-facts">
             {project.challenge && <div><dt>Challenge</dt><dd>{project.challenge}</dd></div>}
             {project.approach && <div><dt>Approach</dt><dd>{project.approach}</dd></div>}
             {project.result && <div><dt>Result</dt><dd>{project.result}</dd></div>}
           </dl>}
-          {project.website && (
-            project.websiteUnavailable ? (
-              <p class="project-website">{new URL(project.website).hostname} (currently unavailable)</p>
-            ) : (
-              <a class="text-link project-website" href={project.website} aria-label={`Visit ${project.name} website`}>
-                {new URL(project.website).hostname} <Arrow />
-              </a>
-            )
-          )}
         </div>
       </article>
     ))}
     <p class="portfolio-note micro">More work will be added as it’s ready to share.</p>
   </div>
   <Closing title="What are you" accent="working on?" description="Tell us about the project or problem you have in mind." label="Get a quote" />
+  <Fx />
 </Site>
