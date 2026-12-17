@@ -1,0 +1,30 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProjectMedia from '../../components/ProjectMedia.astro';
+import Arrow from '../../components/Arrow.astro';
+import { projects, type Project } from '../../data/projects';
+import '../../styles/work.css';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props as { project: Project };
+---
+<Site title={project.name + ' — Work | Etkahn'} description={project.summary}>
+  <article>
+    <header class="wrap case-hero">
+      <a class="text-link" href={'/work#' + project.id}>Back to work</a>
+      <p class="work-kind">{project.kind}</p>
+      <h1>{project.name}</h1>
+      <p class="lead">{project.summary}</p>
+      <div class="case-visual"><ProjectMedia project={project} animated eager /></div>
+    </header>
+    <div class="wrap case-story">
+      <section><h2>The problem</h2><p>{project.problem}</p></section>
+      <section><h2>What we did</h2><p>{project.did}</p></section>
+      {project.changed && <section><h2>What changed</h2><p>{project.changed}</p></section>}
+      {project.note && <p class="case-note">{project.note}</p>}
+      {project.website && <a class="text-link" href={project.website}>Visit the website <Arrow /></a>}
+    </div>
+  </article>
+</Site>

@@ -3,23 +3,39 @@ import Arrow from './Arrow.astro';
 import ServiceArt from './ServiceArt.astro';
 import { services } from '../data/site';
 
-const layout: Record<string, { layer: string; span: string; label: string }> = {
-  websites: { layer: 'interfaces', span: 'b-3', label: '01 / Interfaces' },
-  software: { layer: 'workflows', span: 'b-3', label: '02 / Workflows' },
-  integrations: { layer: 'workflows', span: 'b-4', label: '03 / Workflows' },
-  support: { layer: 'infrastructure', span: 'b-2', label: '04 / Infrastructure' },
+const layout: Record<string, { layer: string; span: string; label: string; summary: string; outcome: string }> = {
+  websites: {
+    layer: 'interfaces', span: 'b-3', label: '01 / Interfaces',
+    summary: 'Give people a clearer, faster way to find you, understand your offer, and take the next step.',
+    outcome: 'A site people can use easily and your team can keep current.',
+  },
+  software: {
+    layer: 'workflows', span: 'b-3', label: '02 / Workflows',
+    summary: 'Replace spreadsheet workarounds with tools shaped around the work your team actually does.',
+    outcome: 'A focused tool that fits the job and is easier for your team to use.',
+  },
+  integrations: {
+    layer: 'workflows', span: 'b-4', label: '03 / Workflows',
+    summary: 'Connect the systems you already use and give repetitive work a reliable way to run.',
+    outcome: 'Fewer manual handoffs, with clear checks where a person still needs to make a decision.',
+  },
+  support: {
+    layer: 'infrastructure', span: 'b-2', label: '04 / Infrastructure',
+    summary: 'Recover a broken site, modernize an existing system, or get a dependable pair of hands.',
+    outcome: 'A more reliable system and a clear record of what changed and what needs attention.',
+  },
 };
 ---
 <div class="bento">
-  {services.map((s) => {
-    const l = layout[s.id];
+  {services.map((service) => {
+    const card = layout[service.id];
     return (
-      <a class={`bento-card ${l.span}`} href={`/services#${s.id}`} data-layer={l.layer} data-reveal>
-        <span class="micro">{l.label}</span>
-        <div class="bento-art" aria-hidden="true"><ServiceArt id={s.id} /></div>
-        <h3>{s.title}</h3>
-        <p>{s.summary}</p>
-        <span class="bento-outcome">{s.outcome}</span>
+      <a class:list={['bento-card', card.span]} href={`/services#${service.id}`} data-layer={card.layer} data-reveal>
+        <span class="micro">{card.label}</span>
+        <div class="bento-art" aria-hidden="true"><ServiceArt id={service.id} /></div>
+        <h3>{service.title}</h3>
+        <p>{card.summary}</p>
+        <span class="bento-outcome">{card.outcome}</span>
         <Arrow />
       </a>
     );
@@ -27,19 +43,19 @@ const layout: Record<string, { layer: string; span: string; label: string }> = {
 </div>
 <script>
   const cards = document.querySelectorAll<HTMLElement>('.bento-card');
-  const layerEls = document.querySelectorAll<SVGElement>('.diagram-label text');
+  const layerLabels = document.querySelectorAll<SVGElement>('.diagram-label text');
   const layers = ['interfaces', 'workflows', 'infrastructure'];
-  const light = (layer: string | null) =>
-    cards.forEach((c) => c.classList.toggle('is-linked', !!layer && c.dataset.layer === layer));
+  const highlight = (layer: string | null) =>
+    cards.forEach((card) => card.classList.toggle('is-linked', layer !== null && card.dataset.layer === layer));
 
   cards.forEach((card) => {
-    card.addEventListener('pointerenter', () => light(card.dataset.layer ?? null));
-    card.addEventListener('pointerleave', () => light(null));
+    card.addEventListener('pointerenter', () => highlight(card.dataset.layer ?? null));
+    card.addEventListener('pointerleave', () => highlight(null));
   });
 
-  layerEls.forEach((el, i) => {
-    el.classList.add('layer-hit');
-    el.addEventListener('pointerenter', () => light(layers[i]));
-    el.addEventListener('pointerleave', () => light(null));
+  layerLabels.forEach((label, index) => {
+    label.classList.add('layer-hit');
+    label.addEventListener('pointerenter', () => highlight(layers[index]));
+    label.addEventListener('pointerleave', () => highlight(null));
   });
 </script>

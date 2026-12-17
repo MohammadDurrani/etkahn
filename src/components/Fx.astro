@@ -1,17 +1,24 @@
 <script>
-  document.documentElement.classList.add('js');
-  document.querySelectorAll<HTMLElement>('.bento-card, .project-card, .svc, .value-card, .case, .contact-sheet').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      let delay = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || target.classList.contains('in')) continue;
+        reveal(target as HTMLElement, delay);
+        delay += 80;
+      }
     });
-  });
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
-    (el as HTMLElement).style.setProperty('--d', `${(i % 4) * 70}ms`);
-    io.observe(el);
-  });
+
+    function reveal(element: HTMLElement, delay: number) {
+      element.style.setProperty('--reveal-delay', `${delay}ms`);
+      element.classList.add('in');
+      observer.unobserve(element);
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => {
+      observer.observe(element);
+      element.addEventListener('focusin', () => reveal(element, 0), { once: true });
+    });
+    document.documentElement.classList.add('js');
+  }
 </script>

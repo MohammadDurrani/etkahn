@@ -1,0 +1,90 @@
+---
+const { hub, nodes, animated = false } = Astro.props as { hub: string; nodes: string[]; animated?: boolean };
+const positions = [[24, 72], [236, 72], [448, 72], [24, 284], [236, 284], [448, 284]];
+const routes = [
+  'M220 190C150 190 108 180 108 136', 'M320 166V136', 'M420 190C490 190 532 180 532 136',
+  'M220 230C150 230 108 240 108 284', 'M320 254V284', 'M420 230C490 230 532 240 532 284',
+];
+---
+<figure class="schematic" data-schematic={animated ? '' : undefined}>
+  <svg class="schematic-desktop" viewBox="0 0 640 420" role="group" aria-label={'Schematic of ' + hub}>
+    <rect x="220" y="166" width="200" height="88" rx="12" fill="#cce9ba" />
+    <text class="hub" x="320" y="210">{hub}</text>
+    {nodes.map((node, index) => {
+      const [x, y] = positions[index];
+      const route = routes[index];
+      return <g class="branch">
+        <path class="route" d={route} pathLength="1" />
+        {animated && <circle class="traveller" r="3" style={{ '--path': 'path("' + route + '")', '--delay': (900 + index * 400) + 'ms' }} />}
+        <g class="node" tabindex={animated ? 0 : undefined} role="img" aria-label={node}>
+          <rect x={x} y={y} width="168" height="64" rx="10" />
+          <text x={x + 84} y={y + 32}>{node}</text>
+        </g>
+      </g>;
+    })}
+  </svg>
+  <div class="schematic-mobile">
+    <p>{hub}</p>
+    <ul role="list">{nodes.map((node) => <li>{node}</li>)}</ul>
+  </div>
+  <figcaption>Illustration, not the client’s interface.</figcaption>
+  {animated && <button type="button" hidden>Pause animation</button>}
+</figure>
+<style>
+  .schematic { width: 100%; min-width: 0; position: relative; background: var(--deep); color: var(--paper); }
+  .schematic-desktop { width: 100%; }
+  text { text-anchor: middle; dominant-baseline: central; fill: var(--paper); font-size: 14px; font-weight: 610; }
+  .hub { fill: var(--deep); font-size: 16px; font-weight: 690; }
+  .node rect { fill: #12352a; stroke: #46745d; }
+  .route { fill: none; stroke: #8bbb94; stroke-width: 2; stroke-linecap: round; }
+  .branch:has(.node:is(:hover, :focus-visible)) .route { stroke: #e6f7db; stroke-dasharray: none; }
+  .node:focus-visible { outline: none; }
+  .node:focus-visible rect { stroke: #e6f7db; stroke-width: 3; }
+  .traveller { fill: #cce9ba; opacity: 0; offset-path: var(--path); }
+  .schematic-mobile { display: none; }
+  figcaption { padding: 0 12px 10px; color: #c7d7cc; font-size: .82rem; }
+  button { min-height: 44px; margin: 0 12px 12px; padding: 0 12px; color: var(--paper); background: transparent; border: 1px solid #8bbb94; border-radius: 6px; cursor: pointer; }
+  button:focus-visible { outline-color: #cce9ba; outline-offset: -4px; }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 720px) {
+    [data-prepared] .route { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    [data-entered] .route { animation: draw 900ms var(--motion-ease) both; }
+    [data-entered] .traveller { animation: travel 2400ms var(--motion-ease) var(--delay) infinite; }
+    [data-schematic]:not([data-playing]) :is(.route, .traveller) { animation-play-state: paused; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes travel {
+    0% { opacity: 0; offset-distance: 0%; } 12%, 88% { opacity: 1; } 100% { opacity: 0; offset-distance: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { button { display: none !important; } }
+  @media (max-width: 719px) {
+    .schematic-desktop, button { display: none; }
+    .schematic-mobile { display: grid; padding: 14px 12px 18px; text-align: center; }
+    .schematic-mobile p { position: relative; min-width: min(78%, 170px); margin: 0 auto 22px; padding: 9px; color: var(--deep); background: #cce9ba; border-radius: 8px; font-weight: 680; }
+    .schematic-mobile p::after { content: ''; position: absolute; top: 100%; left: calc(50% - 3px); width: 6px; height: 22px; background: #8bbb94; }
+    ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 6px; border-top: 6px solid #8bbb94; border-radius: 4px; list-style: none; }
+    li { display: grid; align-items: center; padding: 7px 5px; background: #12352a; border: 1px solid #46745d; border-radius: 8px; font-size: .82rem; overflow-wrap: anywhere; }
+  }
+</style>
+<script>
+  if ('IntersectionObserver' in window) {
+    for (const figure of document.querySelectorAll<HTMLElement>('[data-schematic]')) {
+      const button = figure.querySelector('button')!;
+      let visible = false;
+      let paused = false;
+      const update = () => figure.toggleAttribute('data-playing', visible && !paused);
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) figure.setAttribute('data-entered', '');
+        update();
+      }, { threshold: 0.15 });
+      figure.setAttribute('data-prepared', '');
+      observer.observe(figure);
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        paused = !paused;
+        button.textContent = paused ? 'Play animation' : 'Pause animation';
+        update();
+      });
+    }
+  }
+</script>

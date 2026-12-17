@@ -1,0 +1,69 @@
+---
+import ContactForm from './ContactForm.astro';
+---
+<section id="get-in-touch" class="wrap invitation">
+  <div class="dots" aria-hidden="true">
+    {Array.from({length: 52}, (_, i) => <span style={`--i:${i}`}></span>)}
+  </div>
+  <h2>Spend less time dealing with tech. <em>Get back to the work that matters.</em></h2>
+  <ContactForm />
+</section>
+
+<style>
+  .invitation {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-block: clamp(32px, 5vw, 78px);
+    padding: clamp(52px, 6vw, 90px) clamp(32px, 5vw, 76px);
+    border-radius: clamp(38px, 6vw, 90px);
+    display: grid;
+    grid-template-columns: 1.55fr minmax(350px, 1fr);
+    gap: 4vw;
+    align-items: center;
+    color: var(--white);
+    background: radial-gradient(ellipse at 87% 15%, #244e39, transparent 70%), var(--deep);
+    box-shadow: inset 0 2px 6px #001f1740;
+  }
+  h2 { font-size: clamp(32px, 3vw, 46px); line-height: 1.13; text-wrap: balance; }
+  em { display: block; color: #b9dfae; margin-top: .16em; }
+  .dots, .invitation::before { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .dots { display: flex; mask-image: linear-gradient(110deg, #0004, black); }
+  .dots span { flex: 1; background: radial-gradient(circle, #dcffcd 1px, transparent 1.6px) center / 100% 25px; opacity: .16; }
+  .invitation::before { content: ''; background: linear-gradient(100deg, transparent 37%, #c9ffc21c, transparent 63%); transform: translateX(-70%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sweeping::before { animation: sweep 12s linear infinite; }
+    .sweeping span { animation: lift 12s ease-in-out calc(.13s + var(--i) * .0824s) infinite; }
+  }
+  /* Sweep for six seconds, then rest for six. Each column lifts for 1.5 seconds. */
+  @keyframes sweep { 50%, 100% { transform: translateX(70%); } }
+  @keyframes lift {
+    6.25% { transform: translateY(-5px); opacity: .55; filter: drop-shadow(0 5px 1px #041c13); }
+    12.5%, 100% { transform: none; opacity: .16; filter: none; }
+  }
+  @media (max-width: 960px) {
+    .invitation { grid-template-columns: minmax(0, 560px); justify-content: center; gap: 26px; padding: 44px 5vw 26px; }
+    .dots span:nth-child(even) { display: none; }
+    h2 { font-size: clamp(28px, 5vw, 38px); }
+  }
+</style>
+<script>
+  const panel = document.querySelector<HTMLElement>('#get-in-touch')!;
+  const header = document.querySelector('.site-header')!;
+  let observer: IntersectionObserver;
+  const resize = new ResizeObserver(() => {
+    observer?.disconnect();
+    const top = header.offsetHeight;
+    const available = document.documentElement.clientHeight - top;
+    const threshold = Math.min(1, Math.max(1, available - 1) / panel.getBoundingClientRect().height);
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < threshold) return;
+      panel.classList.add('sweeping');
+      observer.disconnect();
+      resize.disconnect();
+    }, { rootMargin: '-' + top + 'px 0px 0px', threshold });
+    observer.observe(panel);
+  });
+  resize.observe(header);
+  resize.observe(panel);
+</script>

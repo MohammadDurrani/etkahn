@@ -21,21 +21,14 @@ In the `etkahn` Worker's **Settings → Builds**, connect the GitHub repository 
 
 ## Add portfolio media
 
-Put approved images and videos in `public/media/projects/`. Add or update the matching `media` entry in `src/data/projects.ts`. Public paths start with `/media/projects/`.
+Put approved artwork or screenshots in `public/media/projects/` and add the project in `src/data/projects.ts`. The `visual` appears on the case study and in the featured panel. The optional `previewVisual` appears on homepage and Work cards. Give each project a short `teaser` for those cards.
 
 ```ts
-media: {
-  image: '/media/projects/example.webp',
-  alt: 'A description of what the screenshot shows.',
-  caption: 'A short caption for the Work page.',
-  ratio: '4 / 3',
-  // Optional demo and poster. Keep the still image for the homepage preview.
-  poster: '/media/projects/example-poster.webp',
-  video: { webm: '/media/projects/example.webm', mp4: '/media/projects/example.mp4' },
-},
+visual: { type: 'image', src: '/media/projects/example.webp', alt: 'A description of the screenshot.' },
+previewVisual: { src: '/media/projects/example-preview.webp', alt: '' },
 ```
 
-Static images can use WebP, AVIF, JPEG, or PNG. Use `srcset` and `sizes` if you have multiple image widths. With no media entry, the project displays its own typographic artwork. The Pankaj Mishra screenshot comes from the approved project record in the previous Etkahn checkout. Aureon Hub’s homepage screenshot was captured from its live website. Aureon Hub and Goldfinch Construction use owner-provided case study details; Goldfinch still needs approved media. Project website links appear on the Work page; set `websiteUnavailable` to display a domain as plain text with an availability note.
+For a private project, set `visual` to a schematic with a `hub` and `nodes`. Without a custom preview, cards use the project image or a compact graphic for schematics. Keep the subject centered in preview artwork so it works in both wide and taller cards. Set `featuredProjectId` to switch the feature. The ERP project is eligible for the feature once its approved copy is present and written approval is recorded in `src/data/content.ts`.
 
 ## Contact delivery
 

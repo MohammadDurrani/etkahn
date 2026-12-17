@@ -1,0 +1,69 @@
+<div class="comparison" data-comparison>
+  <div class="comparison-labels" aria-hidden="true"><span>Before</span><span>After</span></div>
+  <div class="bakery" aria-hidden="true">
+    <div class="bakery-old">
+      <strong>WELCOME TO THE BAKERY!</strong>
+      <div>HOME | MENU | HOURS | CONTACT</div>
+      <p>Welcome to our website! Come on in for fresh bread and pastries. Freshly baked every morning.</p>
+      <p>Call us for our hours and our full list of products.</p>
+    </div>
+    <div class="bakery-new">
+      <span>The neighbourhood bakery</span>
+      <strong>Good bread.<br />Every day.</strong>
+      <p>See what’s baking today.</p>
+      <span class="bakery-cta">View the menu <span aria-hidden="true">↗</span></span>
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="96" fill="#ddbd73" />
+        <path d="M34 120c6-41 39-65 76-65 39 0 70 25 76 65 3 22-26 46-76 46-50 0-79-24-76-46Z" fill="#97542c" />
+        <path d="M51 116c4-30 29-54 59-54 31 0 55 24 59 54 3 14-19 37-59 37-40 0-62-23-59-37Z" fill="#ba7138" />
+        <path d="M85 80c-6 8-9 15-9 23m33-29c-6 8-8 17-8 26m33-20c-6 8-9 16-9 24" fill="none" stroke="#f0d394" stroke-width="6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <span class="comparison-line"></span>
+  </div>
+  <p id="comparison-description" class="visually-hidden">The older page crowds the menu and hours together. The updated page gives the menu its own clear link.</p>
+  <label>Compare the pages<input type="range" min="0" max="100" value="80" aria-label="Compare the pages: before and after" aria-describedby="comparison-description" aria-valuetext="80% before, 20% after" /></label>
+</div>
+<style>
+  .comparison { --split: 80%; display: grid; gap: 12px; }
+  .comparison-labels { display: flex; justify-content: space-between; color: var(--forest); font-weight: 650; font-size: .88rem; }
+  .bakery { position: relative; height: clamp(240px, 28vw, 330px); overflow: hidden; border: 1px solid #718979; border-radius: 9px; background: #f5edcf; }
+  .bakery-old, .bakery-new { position: absolute; inset: 0; padding: clamp(12px, 3.5vw, 40px); }
+  .bakery-old { background: #ead8dc; color: #641342; font: 15px/1.25 Georgia, serif; }
+  .bakery-old strong { display: block; margin-bottom: 8px; font-size: 22px; text-decoration: underline; }
+  .bakery-old div { padding: 3px; background: #fff09c; }
+  .bakery-old p { margin-top: 8px; }
+  .bakery-new { clip-path: inset(0 0 0 var(--split)); background: #f0dfb2; color: #4b2d1b; }
+  .bakery-new > :not(svg) { position: relative; z-index: 1; }
+  .bakery-new > span:first-child { display: block; font-size: .74rem; text-transform: uppercase; letter-spacing: .055em; }
+  .bakery-new strong { display: block; margin-block: 14px 8px; font: 600 clamp(27px, 4.4vw, 61px)/.94 Georgia, serif; }
+  .bakery-new p { font-size: .9rem; }
+  .bakery-cta { display: inline-flex; gap: 8px; margin-top: 14px; padding: 5px 8px; border-radius: 4px; background: #503420; color: #fff5d8; font-size: .75rem; }
+  .bakery-new svg { position: absolute; width: min(44%, 200px); right: 3%; bottom: 8%; }
+  .comparison-line { position: absolute; inset: 0 auto 0 var(--split); width: 6px; transform: translateX(-50%); background: var(--forest); }
+  label { display: grid; gap: 4px; color: var(--forest); font-weight: 650; }
+  input { margin: 0; height: 44px; width: 100%; accent-color: var(--forest); cursor: ew-resize; }
+  .sweep .bakery-new { transition: clip-path 1200ms var(--motion-ease); }
+  .sweep .comparison-line { transition: left 1200ms var(--motion-ease); }
+</style>
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-comparison]')!;
+  const range = demo.querySelector('input')!;
+  const sync = () => {
+    demo.style.setProperty('--split', range.value + '%');
+    range.setAttribute('aria-valuetext', range.value + '% before, ' + (100 - Number(range.value)) + '% after');
+  };
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer?.disconnect();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) demo.classList.add('sweep');
+    range.value = '35';
+    sync();
+  }, { threshold: .3 }) : undefined;
+  observer?.observe(demo);
+  range.addEventListener('input', () => {
+    observer?.disconnect();
+    demo.classList.remove('sweep');
+    sync();
+  });
+</script>

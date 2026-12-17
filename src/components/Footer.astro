@@ -1,5 +1,5 @@
 ---
-import Mark from './Mark.astro';
+import Brand from './Brand.astro';
 import Arrow from './Arrow.astro';
 import { email, navigation } from '../data/site';
 ---
@@ -7,7 +7,7 @@ import { email, navigation } from '../data/site';
   <div class="wrap">
     <div class="footer-main">
       <div>
-        <a href="/" class="brand" aria-label="Etkahn home"><Mark />Etkahn<span>.</span></a>
+        <Brand />
         <p>We shape software around the way you work.</p>
       </div>
       <nav aria-label="Footer navigation">
@@ -17,6 +17,6 @@ import { email, navigation } from '../data/site';
         <a href={`mailto:${email}`} class="text-link">{email} <Arrow /></a>
       </div>
     </div>
-    <div class="footer-base micro"><span>© {new Date().getFullYear()} Etkahn</span><span>Independent technology studio <b>·</b> Pakistan</span></div>
+    <div class="footer-base micro"><span>© {new Date().getFullYear()} Etkahn</span><span>Software &amp; technology studio</span></div>
   </div>
 </footer>

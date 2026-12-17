@@ -1,0 +1,71 @@
+---
+const issues = ['Slow page', 'Expired certificate', 'Missing backup', 'Broken phone layout'];
+---
+<div class="support-demo" data-support-demo>
+  <div class="support-actions">
+    <button type="button" class="button" data-run>Run a check</button>
+    <button type="button" class="button button-light" data-fix hidden>Fix them</button>
+  </div>
+  <ol role="list" hidden>
+    {issues.map(issue => <li>
+      <span class="support-ring" aria-hidden="true">
+        <span>!</span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" pathLength="1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+      <strong>{issue}</strong><span class="issue-state">Needs attention</span>
+    </li>)}
+  </ol>
+  <p role="status">Run a check to see what needs attention.</p>
+</div>
+<style>
+  .support-demo { display: grid; gap: 15px; }
+  .support-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .button[aria-disabled="true"] { opacity: .75; cursor: wait; }
+  ol { display: grid; gap: 6px; list-style: none; }
+  li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 48px; padding: 6px 8px; border: 1px solid #a5b7a8; border-radius: 7px; background: var(--white); }
+  li strong, [role="status"] { font-size: .9rem; }
+  .issue-state { color: var(--error, #9b2c1f); font-size: .73rem; font-weight: 650; }
+  .support-ring { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--error, #9b2c1f); border-radius: 50%; color: var(--error, #9b2c1f); font-weight: 720; transition: background-color 230ms var(--motion-ease), border-color 230ms var(--motion-ease); }
+  .support-ring svg { display: none; width: 20px; height: 20px; }
+  li[data-fixed] .support-ring { background: #cce9ba; color: var(--forest); border-color: #8bbb94; }
+  li[data-fixed] .support-ring span { display: none; }
+  li[data-fixed] .support-ring svg { display: block; }
+  li[data-fixed] .issue-state { color: var(--forest); }
+  li[data-fixed] path { stroke-dasharray: 1; animation: tick 320ms var(--motion-ease) both; }
+  @keyframes tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-support-demo]')!;
+  const run = demo.querySelector<HTMLButtonElement>('[data-run]')!;
+  const fix = demo.querySelector<HTMLButtonElement>('[data-fix]')!;
+  const list = demo.querySelector('ol')!;
+  const items = [...list.querySelectorAll('li')];
+  const status = demo.querySelector('[role="status"]')!;
+  let working = false;
+
+  run.addEventListener('click', () => {
+    if (working) return;
+    for (const item of items) {
+      item.removeAttribute('data-fixed');
+      item.querySelector('.issue-state')!.textContent = 'Needs attention';
+    }
+    list.hidden = false;
+    fix.hidden = false;
+    fix.removeAttribute('aria-disabled');
+    status.textContent = 'Four checks need attention.';
+  });
+  fix.addEventListener('click', async () => {
+    if (working || fix.hasAttribute('aria-disabled')) return;
+    working = true;
+    run.setAttribute('aria-disabled', 'true');
+    fix.setAttribute('aria-disabled', 'true');
+    const animated = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const item of items) {
+      if (animated) await new Promise(resolve => setTimeout(resolve, 400));
+      item.setAttribute('data-fixed', '');
+      item.querySelector('.issue-state')!.textContent = 'Fixed';
+    }
+    status.textContent = 'All sample checks passed.';
+    run.removeAttribute('aria-disabled');
+    working = false;
+  });
+</script>

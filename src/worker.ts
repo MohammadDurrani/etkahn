@@ -1,7 +1,8 @@
 import { email, otherService, services } from './data/site';
 
 const maxBodyBytes = 16_384;
-const serviceOptions = new Set([...services.map(({ title }) => title), otherService]);
+const serviceOptions = new Map(services.flatMap(({ id, title, label }) => [[id, label], [title, label]]));
+serviceOptions.set(otherService, 'General');
 const replyAddress = /^[a-z\d!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z\d!#$%&'*+/=?^_`{|}~-]+)*@[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+$/i;
 
 async function readInquiry(body: ReadableStream<Uint8Array>) {
@@ -31,12 +32,6 @@ async function readInquiry(body: ReadableStream<Uint8Array>) {
   return {};
 }
 
-function validWebsite(value: string) {
-  if (!value) return true;
-  const url = URL.parse(value);
-  return url?.protocol === 'https:' || url?.protocol === 'http:';
-}
-
 function json(status: number, sent = false, headers?: HeadersInit) {
   const response = Response.json({ sent }, { status, headers });
   response.headers.set('Cache-Control', 'no-store');
@@ -60,27 +55,24 @@ export default {
     const { fields, tooLarge } = await readInquiry(request.body);
     if (tooLarge) return json(413);
     if (!fields) return json(400);
-    const { name, email: visitor, service = '', project, website = '', fax = '' } = fields;
-    if (typeof name !== 'string' || !name.trim() || name.length > 120 ||
-        typeof visitor !== 'string' || visitor.length > 254 || !replyAddress.test(visitor.trim()) ||
+    const { email: visitor, note = '', service = '', fax = '' } = fields;
+    if (typeof visitor !== 'string' || visitor.length > 254 || !replyAddress.test(visitor.trim()) ||
         typeof service !== 'string' || (service !== '' && !serviceOptions.has(service)) ||
-        typeof project !== 'string' || !project.trim() || project.length > 1000 ||
-        typeof website !== 'string' || website.length > 350 || !validWebsite(website.trim()) || fax !== '') {
+        typeof note !== 'string' || note.length > 1000 || fax !== '') {
       return json(400);
     }
 
     const replyTo = visitor.trim();
-    const lines = [`Name: ${name.trim()}`, `Email: ${replyTo}`];
-    if (service) lines.push(`Help with: ${service}`);
-    if (website.trim()) lines.push(`Website: ${website.trim()}`);
-    lines.push('', 'Project details:', project.trim());
+    const topic = serviceOptions.get(service) ?? 'General';
+    const lines = [`Email: ${replyTo}`, `Help with: ${topic}`];
+    if (note.trim()) lines.push('', 'Note:', note.trim());
 
     try {
       await env.CONTACT_EMAIL.send({
         from: { email: 'website@etkahn.com', name: 'Etkahn Website' },
         to: email,
         replyTo,
-        subject: 'Project inquiry for Etkahn',
+        subject: `New enquiry: ${topic}`,
         text: lines.join('\n'),
       });
     } catch {

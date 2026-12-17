@@ -1,45 +1,32 @@
 ---
 import type { Project } from '../data/projects';
+import Schematic from './Schematic.astro';
 
-interface Props { project: Project; preview?: boolean }
-const { project, preview = false } = Astro.props;
-const { id, name, media } = project;
-const still = media?.image || media?.poster;
-const hasVideo = !preview && (media?.video?.webm || media?.video?.mp4);
+interface Props { project: Project; preview?: boolean; animated?: boolean; eager?: boolean }
+const { project, preview = false, animated = false, eager = false } = Astro.props;
+const visual = project.visual;
+const image = (preview ? project.previewVisual : undefined) ?? (visual.type === 'image' ? visual : undefined);
 ---
-<figure class:list={['project-media', `art-${id}`]} style={media?.ratio ? `--media-ratio:${media.ratio}` : undefined}>
-  <div class="media-frame">
-    {hasVideo ? (
-      <video controls muted playsinline preload="none" poster={media?.poster || still} aria-label={`${name} demonstration`}>
-        {media?.video?.webm && <source src={media.video.webm} type="video/webm" />}
-        {media?.video?.mp4 && <source src={media.video.mp4} type="video/mp4" />}
-        {still && <img src={still} alt={media?.alt ?? name} loading="lazy" />}
-      </video>
-    ) : still ? (
-      <img src={still} srcset={media?.srcset} sizes={media?.sizes} alt={media?.alt ?? name} loading="lazy" decoding="async" />
-    ) : (
-      <div class="project-art" aria-hidden="true">
-        <svg class="art-motif" viewBox="0 0 500 330" fill="none">
-          {id === 'pankaj-mishra' ? (
-            <g transform="rotate(-15 350 166)">
-              {[0, 1, 2, 3, 4, 5, 6].map((step) => <rect x={246 + step * 8} y={27 + step * 6} width="182" height="263" rx="3" />)}
-            </g>
-          ) : id === 'aureon-hub' ? (
-            <g>
-              {[0, 1, 2, 3, 4].map((step) => <path d={`m350 ${40 + step * 22} 133 68-133 68-133-68 133-68Z`} />)}
-              <path d="M350 40v224m-133-156v88m266-88v88" stroke-dasharray="3 5" />
-            </g>
-          ) : (
-            <g>
-              {[0, 1, 2, 3, 4, 5, 6].map((step) => <path d={`M${223 + step * 29} 293V${160 - step * 15}l94-45v181`} />)}
-              <path d="M190 259h310m-310 34h310M190 220h310" stroke-dasharray="3 5" />
-            </g>
-          )}
-        </svg>
-        <span class="art-name">{name}</span>
-        <span class="art-cross">+</span>
-      </div>
-    )}
+{image && (
+  <div class:list={['project-image', preview && 'project-preview', image === project.previewVisual && 'project-art']}>
+    <img src={image.src} alt={image.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
   </div>
-  {!preview && media?.caption && <figcaption>{media.caption}</figcaption>}
-</figure>
+)}
+{!image && visual.type === 'schematic' && (preview ? (
+  <div class="schematic-preview" aria-hidden="true">
+    <div class="schematic-preview-symbol"><i></i><i></i><i></i></div>
+    <span>{visual.hub}</span>
+  </div>
+) : <Schematic hub={visual.hub} nodes={visual.nodes} animated={animated} />)}
+<style>
+  .project-image { width: 100%; overflow: hidden; aspect-ratio: 4 / 3; background: var(--pale); }
+  .project-preview, .schematic-preview { aspect-ratio: var(--project-media-ratio, 4 / 3); }
+  .project-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .project-art img { object-position: center; }
+  .schematic-preview { width: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; background: radial-gradient(ellipse at 50% 0, #245139, transparent 75%), var(--deep); color: #d5e8ca; text-align: center; }
+  .schematic-preview span { font-weight: 580; }
+  .schematic-preview-symbol { display: flex; align-items: center; gap: 14px; position: relative; }
+  .schematic-preview-symbol::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--sage); }
+  .schematic-preview-symbol i { position: relative; width: 20px; aspect-ratio: 1; border: 1px solid var(--sage); border-radius: 4px; background: var(--deep); }
+  .schematic-preview-symbol i:nth-of-type(2) { width: 34px; background: #cce9ba; box-shadow: 0 0 24px #8bbb9460; }
+</style>

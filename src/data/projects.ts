@@ -1,60 +1,79 @@
-export interface ProjectMediaData {
-  image?: string;
-  srcset?: string;
-  sizes?: string;
-  alt?: string;
-  caption?: string;
-  poster?: string;
-  video?: { webm?: string; mp4?: string };
-  ratio?: string;
+import { ERP_APPROVED_TEXT, ERP_CLIENT_NAME_ALLOWED, ERP_CLIENT_WRITTEN_APPROVAL, type ApprovedErpCopy } from './content';
+
+interface ProjectImage {
+  src: string;
+  alt: string;
 }
+
+export type ProjectVisual =
+  | (ProjectImage & { type: 'image' })
+  | { type: 'schematic'; hub: string; nodes: string[] };
 
 export interface Project {
   id: string;
   name: string;
+  kind: 'Internal system' | 'Website' | 'Rescue';
+  status?: 'Live' | 'In progress';
+  visual: ProjectVisual;
+  previewVisual?: ProjectImage;
   summary: string;
-  challenge?: string;
-  approach?: string;
-  result?: string;
+  teaser: string;
+  problem: string;
+  did: string;
+  changed?: string;
+  note?: string;
   website?: string;
-  websiteUnavailable?: boolean;
-  media?: ProjectMediaData;
 }
 
-export const projects: Project[] = [
+const publicProjects: Project[] = [
   {
-    id: 'pankaj-mishra', name: 'Pankaj Mishra',
+    id: 'goldfinch-construction', name: 'Goldfinch Construction', kind: 'Rescue',
+    summary: 'An unfinished construction website needed a rebuild.',
+    teaser: 'A second start for an abandoned WordPress project.',
+    problem: 'The website was unfinished, and the theme made it hard to build on.',
+    did: 'We rebuilt it in WordPress with a custom block theme the team could edit.',
+    visual: { type: 'schematic', hub: 'Website rebuild', nodes: ['WordPress', 'Site structure', 'Block theme', 'Page editing'] },
+    previewVisual: { src: '/media/projects/goldfinch-preview.svg', alt: '' },
+  },
+  {
+    id: 'pankaj-mishra', name: 'Pankaj Mishra', kind: 'Website', status: 'Live',
     summary: 'An Astro rebuild for an author’s books, essays, and media.',
-    challenge: 'Replace an unreliable WordPress site and give readers a clear way to find the author’s work.',
-    approach: 'Rebuilt the site in Astro around writings, books, media, biography, and contact. The existing email setup stayed in place.',
-    result: 'The site is live, and Etkahn continues to handle updates and fixes.',
-    website: 'https://pankajmishra.com/',
-    media: {
-      image: '/media/projects/pankaj-home.webp',
-      alt: 'Pankaj Mishra’s website homepage, showing his portrait, biography, and forthcoming book.',
-      caption: 'The redesigned Pankaj Mishra homepage.',
-    },
+    teaser: 'A new home for the author’s writing and appearances.',
+    problem: 'The existing WordPress site was unreliable. Readers needed a clear way to find the author’s work.',
+    did: 'We rebuilt the website in Astro, with sections for books, essays, media, and contact. We kept the existing email setup.',
+    website: 'https://www.pankajmishra.com/',
+    visual: { type: 'image', src: '/media/projects/pankaj-home.webp', alt: 'Pankaj Mishra’s website homepage with his portrait, biography, and book.' },
   },
   {
-    id: 'aureon-hub', name: 'Aureon Hub',
-    summary: 'A focused digital presence for a founder bringing 20 years of experience in Dubai and Saudi Arabia to Pakistan.',
-    challenge: 'Establish credibility in a new market without the complexity of a full business website.',
-    approach: 'Designed a refined landing page that presents the founder’s experience and business with clarity and confidence.',
-    result: 'A sophisticated digital business card to share with prospective clients and partners, extending conversations beyond the meeting room.',
+    id: 'aureon-hub', name: 'Aureon Hub', kind: 'Website', status: 'Live',
+    summary: 'A focused digital presence for a founder bringing 20 years of experience in Dubai and Saudi Arabia to a new market.',
+    teaser: 'A landing page for an engineering business entering a new market.',
+    problem: 'The founder needed a web presence to share with prospective clients and partners in a new market.',
+    did: 'We designed a landing page that puts the founder’s engineering experience and offer in one place.',
     website: 'https://aureonhub.net/',
-    media: {
-      image: '/media/projects/aureon-home.jpg',
-      alt: 'Aureon Hub’s homepage, featuring the headline “Digital engineering. Done right.” alongside an aerial construction site image.',
-      caption: 'The Aureon Hub homepage.',
-    },
-  },
-  {
-    id: 'goldfinch-construction', name: 'Goldfinch Construction',
-    summary: 'A complete WordPress rebuild that turned an abandoned website project into a practical business tool.',
-    challenge: 'Rescue an unfinished website built on an unsuitable theme and establish a maintainable foundation.',
-    approach: 'Rebuilt the site using a custom WordPress block theme and developed a plugin to centralize enquiries and bookings.',
-    result: 'A modern, easily editable website with built-in tools for managing prospective customers and bookings.',
-    website: 'https://goldfinchconstruction.com/',
-    websiteUnavailable: true,
+    visual: { type: 'image', src: '/media/projects/aureon-home.webp', alt: 'Aureon Hub’s digital engineering homepage and its consultation link.' },
   },
 ];
+
+function approvedErpProject(copy: ApprovedErpCopy | ''): Project | undefined {
+  if (ERP_CLIENT_WRITTEN_APPROVAL !== 'yes' || !copy || copy.nodes.length < 3 || copy.nodes.length > 6) return;
+  return {
+    id: 'internal-system',
+    name: ERP_CLIENT_NAME_ALLOWED === 'yes' && copy.name ? copy.name : 'The system a company runs on',
+    kind: 'Internal system',
+    status: copy.status ?? 'In progress',
+    summary: copy.summary,
+    teaser: copy.teaser,
+    problem: copy.problem,
+    did: copy.did,
+    changed: copy.changed,
+    note: 'This system is private, so we show how it fits together, not what’s inside.',
+    visual: { type: 'schematic', hub: copy.hub, nodes: copy.nodes },
+  };
+}
+
+const approvedErp = approvedErpProject(ERP_APPROVED_TEXT);
+const featuredProjectId = approvedErp?.id ?? 'goldfinch-construction';
+
+export const projects = approvedErp ? [approvedErp, ...publicProjects] : publicProjects;
+export const featuredProject = projects.find(({ id }) => id === featuredProjectId) ?? projects[0];

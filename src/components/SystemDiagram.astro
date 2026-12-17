@@ -19,14 +19,16 @@
     <rect x="29" y="29" width="522" height="360" fill="url(#dots)"/>
     <path d="M28 48V28h20m484 0h20v20m0 321v20h-20m-484 0H28v-20M290 26v365M29 208h522" stroke="#739c83" stroke-opacity=".26" stroke-dasharray="3 6"/>
     <path d="m104 292 186-89 186 89-186 89-186-89Z" stroke="#6eaa85" stroke-opacity=".4" stroke-dasharray="4 6"/>
-    <use href="#layer" transform="translate(0 110)"/>
-    <use href="#layer" transform="translate(0 55)"/>
+    <g class="diagram-layer"><use href="#layer" transform="translate(0 110)"/></g>
+    <g class="diagram-layer diagram-middle"><use href="#layer" transform="translate(0 55)"/></g>
     <path d="M130 151v110m160-33v110m160-187v110M290 74v110" stroke="#b5d9b9" stroke-opacity=".44" stroke-dasharray="3 5"/>
+    <g class="diagram-layer diagram-top">
     <use href="#layer"/>
     <path d="m290 100 106 51-106 51-106-51 106-51Z" stroke="#a3c9a8" stroke-opacity=".65"/>
     <path d="m290 119 66 32-66 32-66-32 66-32Z" fill="#1f4b35" stroke="#b2dab0"/>
     <path d="m290 134 35 17-35 17-35-17 35-17Z" fill="#cce9ba"/>
-    <path class="trace" d="M290 134v-17l37-18m-2 52h28l51-25m-114 42v19l-38 18m3-54h-26l-51 25" stroke="#d8edc2" stroke-width="1.5"/>
+    <path class="diagram-trace" d="M290 134v-17l37-18m-2 52h28l51-25m-114 42v19l-38 18m3-54h-26l-51 25" stroke="#d8edc2" stroke-width="1.5"/>
+    </g>
     <path d="M327 99h117l18-18h54M130 206H89l-14 14H50m400 41h44l14 14h24" stroke="#7caa8c" stroke-opacity=".8"/>
     <g fill="#d8edc2"><circle cx="327" cy="99" r="2.5"/><circle cx="404" cy="126" r="2.5"/><circle cx="252" cy="205" r="2.5"/><circle cx="178" cy="176" r="2.5"/><circle cx="130" cy="206" r="2.5"/><circle cx="450" cy="261" r="2.5"/></g>
     <g class="diagram-label" fill="#d1e5d5">
@@ -36,3 +38,16 @@
     </g>
   </svg>
 </figure>
+<style>
+  .diagram-middle { --layer-delay: 140ms; }
+  .diagram-top { --layer-delay: 280ms; }
+  @media (prefers-reduced-motion: no-preference) {
+    .system-diagram[data-assemble] .diagram-layer { animation: assemble 900ms var(--motion-ease) var(--layer-delay, 0ms) both; }
+    .system-diagram[data-assemble] .diagram-trace { animation: trace-pulse 1500ms var(--motion-ease) 1180ms both; }
+  }
+  @keyframes assemble { from { transform: translateY(40px); } to { transform: translateY(0); } }
+  @keyframes trace-pulse { 0%, 100% { stroke-opacity: .64; } 45% { stroke-opacity: 1; filter: drop-shadow(0 0 4px #cce9ba); } }
+</style>
+<script>
+  document.querySelector('.system-diagram')?.setAttribute('data-assemble', '');
+</script>

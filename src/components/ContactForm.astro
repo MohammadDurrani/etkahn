@@ -1,0 +1,154 @@
+---
+import Arrow from './Arrow.astro';
+import { email, services } from '../data/site';
+
+---
+<div class="enquiry" data-enquiry data-services={JSON.stringify(services.map(({ id, label }) => [id, label]))}>
+  <form action="/api/contact" method="post">
+    <div class="enquiry-chip" hidden>
+      <span data-service-label></span>
+      <button type="button" aria-label="Remove selected service">×</button>
+      <input type="hidden" name="service" disabled />
+    </div>
+    <label class="visually-hidden" for="contact-email">Email address</label>
+    <div class="enquiry-row">
+      <input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required />
+      <button type="submit" class="button button-light">Let’s talk <Arrow /></button>
+    </div>
+    <button class="enquiry-toggle" type="button" aria-expanded="false" aria-controls="contact-note-panel">+ Add a note (optional)</button>
+    <div id="contact-note-panel" class="enquiry-note" inert>
+      <div><textarea id="contact-note" name="note" aria-label="Optional note" maxlength="1000" rows="4" placeholder="What are you working on?"></textarea></div>
+    </div>
+    <div hidden><label>Fax number <input name="fax" tabindex="-1" autocomplete="off" /></label></div>
+    <p class="enquiry-error" role="alert"></p>
+  </form>
+  <div class="enquiry-success" hidden>
+    <svg aria-hidden="true" viewBox="0 0 64 64" width="64" height="64">
+      <circle cx="32" cy="32" r="30" fill="var(--pale)" />
+      <path d="m19 33 9 9 17-20" pathLength="1" fill="none" stroke="var(--forest)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <h2 tabindex="-1">Got it.</h2>
+    <p>We’ll reply to <strong data-reply-address></strong>.</p>
+    <a href="#contact-email" class="text-link" data-correct-address>Wrong address?</a>
+  </div>
+  <noscript>
+    <style is:inline>[data-enquiry] form { display: none; }</style>
+    <a class="button" href={`mailto:${email}`}>Let’s talk <Arrow /></a>
+  </noscript>
+</div>
+
+<style>
+  .enquiry { min-width: 0; }
+  .enquiry-row { display: flex; align-items: center; padding: 5px; border-radius: 32px; border: 1.5px solid transparent;
+    background: linear-gradient(#102e24, #102e24) padding-box,
+      conic-gradient(from var(--enquiry-rim-angle), #688678 70%, #c2f5aa 89%, white 94%, #688678) border-box;
+  }
+  .enquiry-row:focus-within { box-shadow: 0 0 0 3px #c2f5aa55; }
+  .enquiry-row input { flex: 1; min-width: 0; padding: 0 12px; height: 44px; border: none; background: transparent; color: white; font-size: 16px; outline: none; }
+  .enquiry-row input::placeholder { color: #c5d5cd; }
+  .enquiry-row .button { min-height: 44px; border-radius: 30px; gap: 8px; }
+  .enquiry-toggle { min-height: 44px; padding: 0 16px; border: none; background: transparent; color: #d1e5d6; font-size: 14px; cursor: pointer; }
+  .enquiry-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .enquiry-note { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--motion-ease); }
+  .enquiry-note:not([inert]) { grid-template-rows: 1fr; }
+  .enquiry-note > div { overflow: hidden; }
+  .enquiry-note textarea { display: block; width: 100%; min-height: 0; margin: 5px 0; padding: 12px; border: 1px solid #809388; border-radius: 8px; background: var(--white); color: var(--ink); resize: vertical; }
+  .enquiry-note textarea:focus-visible { outline-offset: -4px; }
+  .enquiry-chip { display: inline-flex; align-items: center; gap: 5px; padding-left: 14px; margin-bottom: 12px; border-radius: 99px; color: var(--forest); background: var(--pale); font-weight: 620; }
+  .enquiry-chip button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+  .enquiry-chip button:hover { background: #bbd7c1; }
+  .enquiry-error { color: #ffbdb0; }
+  .enquiry-error:not(:empty) { margin-top: 8px; }
+  .enquiry-success { display: grid; gap: 10px; justify-items: start; overflow-wrap: anywhere; }
+  .enquiry-success h2 { font-size: clamp(36px, 5vw, 60px); }
+  .enquiry-success path { stroke-dasharray: 1; animation: draw-tick 600ms var(--motion-ease) both; }
+  @keyframes draw-tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @property --enquiry-rim-angle { syntax: '<angle>'; inherits: false; initial-value: 105deg; }
+  @keyframes enquiry-light { to { --enquiry-rim-angle: 465deg; } }
+  .enquiry-success .text-link { color: #d5e8ca; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.sweeping) .enquiry-row { animation: enquiry-light 7s linear infinite; }
+  }
+  @media (max-width: 480px) {
+    .enquiry-row input { padding: 0 7px; }
+    .enquiry-row .button { padding-inline: 11px; font-size: 13px; }
+    .enquiry-row input::placeholder { font-size: 13px; }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-enquiry]')) {
+    const form = root.querySelector('form')!;
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const service = form.elements.namedItem('service') as HTMLInputElement;
+    const chip = form.querySelector<HTMLElement>('.enquiry-chip')!;
+    const toggle = form.querySelector<HTMLButtonElement>('.enquiry-toggle')!;
+    const notePanel = form.querySelector<HTMLElement>('.enquiry-note')!;
+    const note = form.querySelector('textarea')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const error = form.querySelector<HTMLElement>('.enquiry-error')!;
+    const success = root.querySelector<HTMLElement>('.enquiry-success')!;
+
+    const serviceId = new URLSearchParams(location.search).get('service');
+    const labels = new Map<string, string>(root.dataset.services ? JSON.parse(root.dataset.services) : []);
+    if (serviceId && labels.has(serviceId)) {
+      service.value = serviceId;
+      service.disabled = false;
+      chip.querySelector('[data-service-label]')!.textContent = 'About: ' + labels.get(serviceId);
+      chip.hidden = false;
+    }
+    chip.querySelector('button')!.addEventListener('click', () => {
+      chip.hidden = true;
+      service.disabled = true;
+      email.focus();
+    });
+
+    let focusTimer: number | undefined;
+    toggle.addEventListener('click', () => {
+      const expanding = notePanel.inert;
+      notePanel.inert = !expanding;
+      toggle.setAttribute('aria-expanded', String(expanding));
+      toggle.textContent = expanding ? '− Hide note (optional)' : '+ Add a note (optional)';
+      window.clearTimeout(focusTimer);
+      if (expanding) {
+        const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+        focusTimer = window.setTimeout(() => {
+          if (!notePanel.inert && [toggle, document.body].includes(document.activeElement as HTMLElement)) note.focus();
+        }, delay);
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      submit.disabled = true;
+      error.textContent = '';
+      const fields = Object.fromEntries(new FormData(form));
+      const address = String(fields.email).trim();
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fields),
+        });
+        if (!response.ok || (await response.json()).sent !== true) throw new Error('Delivery failed');
+        success.querySelector('[data-reply-address]')!.textContent = address;
+        form.hidden = true;
+        success.hidden = false;
+        success.querySelector('h2')!.focus();
+      } catch {
+        error.textContent = 'That didn’t send. Try again, or email hello@etkahn.com.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    success.querySelector('[data-correct-address]')!.addEventListener('click', (event) => {
+      event.preventDefault();
+      success.hidden = true;
+      form.hidden = false;
+      email.focus();
+      email.select();
+    });
+  }
+</script>

@@ -1,50 +1,70 @@
 ---
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
-import Mark from '../components/Mark.astro';
-import Closing from '../components/Closing.astro';
-import Fx from '../components/Fx.astro';
 import { process } from '../data/site';
-import '../styles/overhaul.css';
-import '../styles/services.css';
-import '../styles/pages.css';
+import '../styles/about.css';
 
-const values = [
-  { title: 'Solve the right problem.', detail: 'We look at the work, the people doing it, and what’s getting in their way before we recommend a solution.' },
-  { title: 'Keep things understandable.', detail: 'We explain our recommendations in plain language, including what they cost and what tradeoffs they involve.' },
-  { title: 'Build to last.', detail: 'We consider how the system will perform, stay secure, and be maintained as your needs change.' },
-  { title: 'Respect your independence.', detail: 'We give you the documentation and access you need to run the work or take it to another developer.' },
-  { title: 'Take responsibility.', detail: 'We share progress, flag limitations early, and take care with the systems and information you entrust to us.' },
+const commitments = [
+  {
+    title: 'Repair what’s worth keeping.',
+    detail: 'We take on slow sites, awkward handoffs, and stalled builds. We look at what still works and what can be recovered before we price a rebuild.',
+  },
+  {
+    title: 'Design for the awkward cases.',
+    detail: 'Show us what happens when an order changes or a spreadsheet needs an exception. The way your team handles those cases shapes what we build.',
+  },
+  {
+    title: 'Keep everyday changes simple.',
+    detail: 'Your team should be able to edit a page, check an automation, or update a record through the tools they use every day.',
+  },
+];
+const handover = [
+  { title: 'Access', detail: 'Accounts and permissions for the people managing the site or tool.' },
+  { title: 'Working files', detail: 'The agreed source files, backups, and data covered by your scope.' },
+  { title: 'Instructions', detail: 'A guide to the changes your team needs to make and the checks it needs to run.' },
 ];
 ---
-<Site title="About — Etkahn" description="Meet Etkahn, an independent software and technology studio in Pakistan. Learn how we scope, build, test, and hand over our work.">
-  <section class="wrap about-hero">
-    <h1>Technology should make <em>work easier.</em></h1>
-    <p class="lead">Working with the people who build it should be just as straightforward.</p>
+<Site title="About — Etkahn" description="Meet Etkahn and see how we work from the first conversation to handover.">
+  <section class="wrap studio-intro">
+    <div>
+      <h1>Good technology starts <em>with the work.</em></h1>
+      <p class="lead">Etkahn works with businesses and founders who need a better website, a tool for their team, or someone to take on a project that’s stalled.</p>
+    </div>
+    <img class="studio-art" src="/media/brand/etkahn-mark.webp" alt="" width="1080" height="1080" />
   </section>
 
-  <section class="section values-band">
-    <div class="wrap values-wrap">
-      <h2>Standards we<br /><em>work by.</em></h2>
-      <ul class="values-grid" role="list">
-        {values.map(({ title, detail }, i) => <li class="value-card" data-reveal><span class="micro">0{i + 1}</span><h3>{title}</h3><p>{detail}</p></li>)}
-      </ul>
+  <section id="why" class="wrap studio-practice">
+    <h2>What you can <em>expect.</em></h2>
+    <ul class="studio-commitments" role="list">
+      {commitments.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+    </ul>
+  </section>
+
+  <section id="how" class="dark studio-process">
+    <div class="wrap studio-process-inner">
+      <div class="studio-process-intro">
+        <h2>From first call <em>to handover.</em></h2>
+        <p class="lead">Here’s what we’ll work through together as your project takes shape.</p>
+      </div>
+      <ol class="studio-steps" role="list">
+        {process.map(({ title, detail }, index) => (
+          <li>
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div><h3>{title}</h3><p>{detail}</p></div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="section wrap process">
-    <div class="process-intro"><h2>From first call<br /> <em>to handover.</em></h2><p class="lead">At each stage, you know what we’re working on, what decisions are open, and what happens next.</p></div>
-    <ol class="process-steps" role="list">
-      {process.map(({ title, detail }, i) => <li data-reveal><span class="step-n">0{i + 1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}
-    </ol>
-  </section>
-
-  <section class="section studio-band">
-    <div class="wrap studio-layout">
-      <div class="studio-symbol" aria-hidden="true"><span class="micro">ETK / STUDIO</span><Mark /><span class="micro">PK / INDEPENDENT</span></div>
-      <div><h2>Independent.<br /><em>Based in Pakistan.</em></h2><p class="lead">Etkahn is a software and technology studio. We work with businesses, founders, and individuals who need careful engineering and clear communication, whether the job is a small repair or a new system.</p><a href="/work" class="text-link">See our work <Arrow /></a></div>
+  <section class="wrap studio-handoff">
+    <div>
+      <h2>Yours to <em>run.</em></h2>
+      <p class="lead">We agree what you’ll own and what access you’ll get before work starts. Here’s what a handover can include.</p>
+      <a class="text-link" href="/work">See our work <Arrow /></a>
     </div>
+    <dl>
+      {handover.map(({ title, detail }) => <div><dt>{title}</dt><dd>{detail}</dd></div>)}
+    </dl>
   </section>
-  <Closing title="Let’s talk about" accent="what you need." description="Share what you’re trying to achieve and what’s getting in the way." label="Get a quote" />
-  <Fx />
 </Site>
