@@ -100,14 +100,13 @@ ol, ul { margin: 0; padding: 0; }
 
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 24px; margin-bottom: clamp(25px, 3.1vw, 48px); }
 
-.site-footer { padding-top: 52px; }
-.footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; padding-bottom: 45px; }
+.footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; padding-block: 45px; border-block-end: 1px solid var(--rule); }
 .footer-main p { color: var(--muted); margin-top: 12px; }
 .footer-main nav div { display: flex; flex-wrap: wrap; gap: 3px 17px; }
 .footer-main nav a { font-size: .9rem; padding-block: 8px; }
 .footer-main nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-contact { justify-self: end; }
-.footer-base { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.footer-base { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; }
 
 .page-hero { background: radial-gradient(ellipse at 85% 8%, #204d35, transparent 62%), var(--deep); }
 .page-hero-inner { padding-block: clamp(50px, 7vw, 106px) clamp(44px, 6vw, 86px); }

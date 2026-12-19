@@ -1,21 +1,26 @@
 ---
 import ContactForm from './ContactForm.astro';
 ---
-<section id="get-in-touch" class="wrap invitation">
-  <div class="dots" aria-hidden="true">
-    {Array.from({length: 52}, (_, i) => <span style={`--i:${i}`}></span>)}
-  </div>
-  <h2>Spend less time dealing with tech. <em>Get back to the work that matters.</em></h2>
-  <ContactForm />
-</section>
+<div class="invitation-band">
+  <section id="get-in-touch" class="wrap invitation">
+    <div class="dots" aria-hidden="true">
+      {Array.from({length: 52}, (_, i) => <span style={`--i:${i}`}></span>)}
+    </div>
+    <h2>Spend less time dealing with tech. <em>Get back to the work that matters.</em></h2>
+    <ContactForm />
+  </section>
+</div>
 
 <style>
+  .invitation-band {
+    padding-block: clamp(32px, 5vw, 78px);
+    background: var(--surface-tint);
+  }
   .invitation {
     --focus: #c3e6b1;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    margin-block: clamp(32px, 5vw, 78px);
     padding: clamp(52px, 6vw, 90px) clamp(32px, 5vw, 76px);
     border-radius: clamp(38px, 6vw, 90px);
     display: grid;
