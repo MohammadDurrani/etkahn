@@ -1,7 +1,8 @@
 ---
 import Brand from './Brand.astro';
 import Arrow from './Arrow.astro';
-import { navigation } from '../data/site';
+import Appearance from './Appearance.astro';
+import { contactCta, navigation } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const showContactButton = path !== '/contact';
@@ -13,20 +14,21 @@ const showContactButton = path !== '/contact';
       {navigation.map(({ href, label }) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
     </nav>
     <div class="header-actions">
-      {showContactButton && <a class="button button-small header-cta" href="/contact">Get in touch <Arrow /></a>}
+      <Appearance placement="header" />
+      {showContactButton && <a class="button button-small header-cta" href="/contact">{contactCta} <Arrow /></a>}
       <details class="mobile-nav">
         <summary aria-label="Menu"><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav aria-label="Site menu">
           {navigation.map(({ href, label }) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label} <Arrow /></a>)}
-          {showContactButton && <a href="/contact" class="button">Get in touch <Arrow /></a>}
+          {showContactButton && <a href="/contact" class="button">{contactCta} <Arrow /></a>}
         </nav>
       </details>
     </div>
   </div>
 </header>
 <style>
-  .header-actions { display: flex; align-items: center; justify-self: end; gap: 8px; }
-  @media (max-width: 720px) { .header-actions { grid-column: 2; grid-row: 1; } }
+  .header-actions { display: flex; align-items: center; justify-self: end; gap: 16px; }
+  @media (max-width: 900px) { .header-actions { grid-column: 2; grid-row: 1; gap: 8px; } }
 </style>
 <script>
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav')!;

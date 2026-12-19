@@ -5,7 +5,7 @@ import WebsiteDemo from '../components/demos/WebsiteDemo.astro';
 import SoftwareDemo from '../components/demos/SoftwareDemo.astro';
 import AutomationDemo from '../components/demos/AutomationDemo.astro';
 import SupportDemo from '../components/demos/SupportDemo.astro';
-import { services } from '../data/site';
+import { contactCta, services } from '../data/site';
 import { STARTING_PRICES } from '../data/content';
 import '../styles/services.css';
 
@@ -43,7 +43,7 @@ const demos = { websites: WebsiteDemo, software: SoftwareDemo, integrations: Aut
                 <div><dt>You get</dt><dd>{service.get}</dd></div>
               </dl>
               {STARTING_PRICES && <p class="svc-price">{STARTING_PRICES}</p>}
-              <a class="button" href={'/contact?service=' + service.id}>Get in touch <Arrow /></a>
+              <a class="button" href={'/contact?service=' + service.id}>{contactCta} <Arrow /></a>
             </div>
             <div class="svc-demo">
               <p class="sample-label">Sample data</p>

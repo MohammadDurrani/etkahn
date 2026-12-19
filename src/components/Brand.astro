@@ -1,7 +1,10 @@
 <a href="/" aria-label="Etkahn home">
-  <img src="/media/brand/etkahn-wordmark.png" alt="" width="119" height="30" />
+  <span aria-hidden="true"></span>
 </a>
 
 <style>
   a { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; }
+  span { width: 119px; aspect-ratio: 119 / 30; background: var(--wordmark); mask: url('/media/brand/etkahn-wordmark.png') center / contain no-repeat; }
+  @media (max-width: 375px) { span { width: 99px; } }
+  @media (forced-colors: active) { span { forced-color-adjust: none; background: LinkText; } }
 </style>

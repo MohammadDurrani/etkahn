@@ -26,7 +26,7 @@
 </div>
 <style>
   .comparison { --split: 80%; display: grid; gap: 12px; }
-  .comparison-labels { display: flex; justify-content: space-between; color: var(--forest); font-weight: 650; font-size: .88rem; }
+  .comparison-labels { display: flex; justify-content: space-between; color: var(--accent); font-weight: 650; font-size: .88rem; }
   .bakery { position: relative; height: clamp(240px, 28vw, 330px); overflow: hidden; border: 1px solid #718979; border-radius: 9px; background: #f5edcf; }
   .bakery-old, .bakery-new { position: absolute; inset: 0; padding: clamp(12px, 3.5vw, 40px); }
   .bakery-old { background: #ead8dc; color: #641342; font: 15px/1.25 Georgia, serif; }
@@ -40,9 +40,9 @@
   .bakery-new p { font-size: .9rem; }
   .bakery-cta { display: inline-flex; gap: 8px; margin-top: 14px; padding: 5px 8px; border-radius: 4px; background: #503420; color: #fff5d8; font-size: .75rem; }
   .bakery-new svg { position: absolute; width: min(44%, 200px); right: 3%; bottom: 8%; }
-  .comparison-line { position: absolute; inset: 0 auto 0 var(--split); width: 6px; transform: translateX(-50%); background: var(--forest); }
-  label { display: grid; gap: 4px; color: var(--forest); font-weight: 650; }
-  input { margin: 0; height: 44px; width: 100%; accent-color: var(--forest); cursor: ew-resize; }
+  .comparison-line { position: absolute; inset: 0 auto 0 var(--split); width: 6px; transform: translateX(-50%); background: var(--accent); }
+  label { display: grid; gap: 4px; color: var(--accent); font-weight: 650; }
+  input { margin: 0; height: 44px; width: 100%; accent-color: var(--accent); cursor: ew-resize; }
   .sweep .bakery-new { transition: clip-path 1200ms var(--motion-ease); }
   .sweep .comparison-line { transition: left 1200ms var(--motion-ease); }
 </style>

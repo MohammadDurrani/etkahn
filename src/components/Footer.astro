@@ -1,6 +1,7 @@
 ---
 import Brand from './Brand.astro';
 import Arrow from './Arrow.astro';
+import Appearance from './Appearance.astro';
 import { email, navigation } from '../data/site';
 ---
 <footer class="site-footer">
@@ -15,6 +16,7 @@ import { email, navigation } from '../data/site';
       </nav>
       <div class="footer-contact">
         <a href={`mailto:${email}`} class="text-link">{email} <Arrow /></a>
+        <div><Appearance placement="footer" /></div>
       </div>
     </div>
     <div class="footer-base micro"><span>© {new Date().getFullYear()} Etkahn</span><span>Software &amp; technology studio</span></div>

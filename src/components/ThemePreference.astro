@@ -1,0 +1,95 @@
+---
+const lightCanvas = '#f7f8f1';
+const darkCanvas = '#0b1711';
+---
+
+<meta name="theme-color" content={lightCanvas} media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content={darkCanvas} media="(prefers-color-scheme: dark)" />
+<script define:vars={{ lightCanvas, darkCanvas }}>
+  const storageKey = 'etkahn-theme';
+  const visitsKey = 'etkahn-appearance-visits';
+  const introVisits = 3;
+  const visitTimeout = 30 * 60 * 1000;
+  const device = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  let preference = 'system';
+  let controls = [];
+
+  function applyPreference(value) {
+    preference = value === 'light' || value === 'dark' ? value : 'system';
+    if (preference === 'system') delete root.dataset.theme;
+    else root.dataset.theme = preference;
+
+    const dark = preference === 'dark' || (preference === 'system' && device.matches);
+    themeColor.content = dark ? darkCanvas : lightCanvas;
+    themeColor.removeAttribute('media');
+    for (const control of controls) {
+      for (const choice of control.querySelectorAll('input')) {
+        choice.checked = choice.value === preference;
+      }
+    }
+  }
+
+  function restorePreference() {
+    try {
+      preference = localStorage.getItem(storageKey);
+    } catch {
+      // A visitor can still change the theme for this page when storage is blocked.
+    }
+    applyPreference(preference);
+  }
+
+  function showHeaderAppearance() {
+    try {
+      const previous = JSON.parse(localStorage.getItem(visitsKey)) ?? { count: 0, lastPage: 0 };
+      if (previous.count > introVisits) return false;
+
+      const now = Date.now();
+      const count = now - previous.lastPage >= visitTimeout ? previous.count + 1 : previous.count;
+      localStorage.setItem(visitsKey, JSON.stringify({ count, lastPage: now }));
+      return count <= introVisits;
+    } catch {
+      return false;
+    }
+  }
+
+  restorePreference();
+  device.addEventListener('change', () => applyPreference(preference));
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restorePreference();
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === storageKey || event.key === null) restorePreference();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    controls = document.querySelectorAll('[data-appearance]');
+    applyPreference(preference);
+
+    for (const control of controls) {
+      if (control.hasAttribute('data-appearance-intro') && !showHeaderAppearance()) continue;
+      control.hidden = false;
+      control.addEventListener('change', (event) => {
+        applyPreference(event.target.value);
+        try {
+          if (preference === 'system') localStorage.removeItem(storageKey);
+          else localStorage.setItem(storageKey, preference);
+        } catch {
+          // The choice has already been applied to the current page.
+        }
+      });
+      control.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !control.open) return;
+        control.open = false;
+        control.querySelector('summary').focus();
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      for (const control of controls) {
+        if (!control.contains(event.target)) control.open = false;
+      }
+    });
+  });
+</script>

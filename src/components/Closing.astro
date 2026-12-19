@@ -1,6 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
-const { title, accent, description, label = 'Tell us about it' } = Astro.props;
+import { contactCta } from '../data/site';
+const { title, accent, description, label = contactCta } = Astro.props;
 ---
 <section class="closing dark">
   <div class="wrap closing-inner">

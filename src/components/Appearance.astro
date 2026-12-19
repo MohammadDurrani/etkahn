@@ -1,0 +1,72 @@
+---
+interface Props {
+  placement: 'header' | 'footer';
+}
+
+const { placement } = Astro.props;
+const options = ['System', 'Light', 'Dark'];
+---
+<details class:list={['appearance', placement]} data-appearance data-appearance-intro={placement === 'header' ? '' : undefined} hidden>
+  <summary>Appearance</summary>
+  <fieldset>
+    <legend class="visually-hidden">Color theme</legend>
+    {options.map((option) => (
+      <label>
+        <input type="radio" name={`theme-${placement}`} value={option.toLowerCase()} />
+        {option}
+      </label>
+    ))}
+  </fieldset>
+</details>
+
+<style>
+  .appearance { position: relative; display: inline-block; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    list-style: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: .85rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  [open] summary::after { transform: translateY(1px) rotate(225deg); }
+  summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  fieldset {
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: 0;
+    min-width: 9rem;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 8px 24px #091a1226;
+  }
+  .footer fieldset { inset-block-end: 100%; }
+  .header fieldset { inset-inline: auto 0; }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 10px;
+    border-radius: 5px;
+    font-size: .9rem;
+    cursor: pointer;
+  }
+  label:hover, label:has(:checked) { background: var(--surface-tint); }
+  input { accent-color: var(--accent); }
+</style>

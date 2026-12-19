@@ -36,7 +36,7 @@
 .studio-steps p { color: #c7d7cc; }
 .studio-handoff { border-top: 0; }
 .studio-handoff dl > div { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr); gap: 15px; padding-block: 15px; border-bottom: 1px solid var(--rule); }
-.studio-handoff dt { color: var(--forest); font-weight: 620; }
+.studio-handoff dt { color: var(--accent); font-weight: 620; }
 @media (max-width: 800px) {
   .studio-intro, .studio-practice, .studio-process-inner, .studio-handoff { grid-template-columns: minmax(0, 1fr); }
   .studio-art { width: min(100%, 520px); aspect-ratio: 1.45; }

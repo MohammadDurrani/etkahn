@@ -2,7 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
 import { email } from '../data/site';
-import { BOOKING_URL, INSTAGRAM_HANDLE, LINKEDIN_URL, MESSENGER_PAGE, WHATSAPP_NUMBER } from '../data/content';
+import { BOOKING_URL, FACEBOOK_URL, INSTAGRAM_HANDLE, LINKEDIN_URL, MESSENGER_PAGE, WHATSAPP_NUMBER } from '../data/content';
 
 const booking = BOOKING_URL ? URL.parse(BOOKING_URL.startsWith('https://') ? BOOKING_URL : 'https://' + BOOKING_URL) : null;
 const sameContact = booking && ['etkahn.com', 'www.etkahn.com'].includes(booking.hostname) && booking.pathname.replace(/\/$/, '') === '/contact';
@@ -11,6 +11,7 @@ const channels = [
   { icon: 'whatsapp', label: 'WhatsApp', href: whatsapp && 'https://wa.me/' + whatsapp },
   { icon: 'linkedin', label: 'LinkedIn', href: LINKEDIN_URL },
   { icon: 'instagram', label: 'Instagram', href: INSTAGRAM_HANDLE && 'https://ig.me/m/' + encodeURIComponent(INSTAGRAM_HANDLE.replace(/^@/, '')) },
+  { icon: 'facebook', label: 'Facebook', href: FACEBOOK_URL },
   { icon: 'messenger', label: 'Messenger', href: MESSENGER_PAGE && 'https://m.me/' + encodeURIComponent(MESSENGER_PAGE) },
   { icon: 'calendar', label: 'Book a call', href: booking && !sameContact && booking.href },
   { icon: 'email', label: email, href: 'mailto:' + email },
@@ -37,9 +38,10 @@ const channels = [
                     <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
                     <circle cx="17.3" cy="6.8" r="1.2" fill="currentColor" />
                   </>}
+                  {icon === 'facebook' && <path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 22 12Z" />}
                   {icon === 'messenger' && <>
                     <path d="M12 3a9 9 0 0 0-5.5 16.1V22l2.8-1.6A9 9 0 1 0 12 3Z" fill="currentColor" />
-                    <path d="m6.8 14.8 4-4.2 2.6 2.1 3.8-2.1-4 4.3-2.6-2.1-3.8 2Z" fill="var(--white)" />
+                    <path d="m6.8 14.8 4-4.2 2.6 2.1 3.8-2.1-4 4.3-2.6-2.1-3.8 2Z" fill="var(--canvas)" />
                   </>}
                   {icon === 'calendar' && <path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />}
                   {icon === 'email' && <path d="M3.5 6h17v12h-17zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />}
@@ -60,7 +62,7 @@ const channels = [
   h1 { font-size: clamp(46px, 5vw, 72px); }
   p { color: var(--muted); font-size: 16px; }
   .contact-channels { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; margin-top: 8px; }
-  a { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 550; color: var(--forest); }
+  a { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 550; color: var(--accent); }
   a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .channel-icon { display: grid; }
   svg { width: 17px; height: 17px; }

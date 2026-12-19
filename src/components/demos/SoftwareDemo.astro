@@ -33,16 +33,16 @@ const orders = [
 <style>
   .orders { display: grid; gap: 10px; }
   .order-mode, .order-filters { display: flex; flex-wrap: wrap; align-items: start; gap: 4px; margin: 0; padding: 0; border: 0; }
-  .order-mode label, button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; gap: 5px; padding: 0 9px; border: 1px solid #809388; border-radius: 6px; color: var(--forest); background: var(--white); font-size: .83rem; font-weight: 630; cursor: pointer; }
-  .order-mode input { accent-color: var(--forest); }
-  .order-mode label:has(:checked), button[aria-pressed="true"] { background: var(--forest); color: var(--white); }
-  .order-mode label:focus-within { outline: 2px solid #517d59; outline-offset: 2px; }
-  table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--white); font-size: clamp(.71rem, 1.15vw, .88rem); text-align: left; }
-  :is(th, td) { padding: 6px 4px; border: 1px solid #aebfb1; overflow-wrap: anywhere; }
-  thead { background: #d5e8d8; }
+  .order-mode label, button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; gap: 5px; padding: 0 9px; border: 1px solid var(--control-border); border-radius: 6px; color: var(--accent); background: var(--surface); font-size: .83rem; font-weight: 630; cursor: pointer; }
+  .order-mode input { accent-color: var(--accent); }
+  .order-mode label:has(:checked), button[aria-pressed="true"] { background: var(--action); color: var(--on-action); }
+  .order-mode label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface); font-size: clamp(.71rem, 1.15vw, .88rem); text-align: left; }
+  :is(th, td) { padding: 6px 4px; border: 1px solid var(--rule); overflow-wrap: anywhere; }
+  thead { background: var(--surface-highlight); }
   tr th:last-child, tr td:last-child { text-align: right; }
-  .orders[data-tool] tbody th { color: var(--forest); }
-  .orders-total { display: flex; justify-content: space-between; color: var(--forest); font-size: .95rem; font-weight: 600; }
+  .orders[data-tool] tbody th { color: var(--accent); }
+  .orders-total { display: flex; justify-content: space-between; color: var(--accent); font-size: .95rem; font-weight: 600; }
 </style>
 <script>
   const demo = document.querySelector<HTMLElement>('[data-orders]')!;

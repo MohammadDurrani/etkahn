@@ -5,16 +5,16 @@
 .svc-hero .wrap { position: relative; }
 .svc-hero .wrap { padding-bottom: clamp(48px, 7vw, 100px); }
 html:has(.service-tabs) { --service-tabs-height: 57px; scroll-padding-top: calc(var(--header) + var(--service-tabs-height) + 12px); }
-.service-tabs { position: sticky; top: var(--header); z-index: 8; display: grid; align-items: center; min-height: var(--service-tabs-height); border-bottom: 1px solid var(--rule); background: #f7f8f1f5; backdrop-filter: blur(10px); }
+.service-tabs { position: sticky; top: var(--header); z-index: 8; display: grid; align-items: center; min-height: var(--service-tabs-height); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--canvas) 96%, transparent); backdrop-filter: blur(10px); }
 .service-tab-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100% - 16px, 490px); }
-.service-tab-track a { position: relative; display: grid; min-height: 44px; place-items: center; padding: 0 4px; border-radius: 99px; color: var(--forest); font-size: clamp(.77rem, 2.6vw, .9rem); font-weight: 620; }
+.service-tab-track a { position: relative; display: grid; min-height: 44px; place-items: center; padding: 0 4px; border-radius: 99px; color: var(--accent); font-size: clamp(.77rem, 2.6vw, .9rem); font-weight: 620; }
 .service-tab-track a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.service-tab-track a[aria-current] { color: var(--white); }
+.service-tab-track a[aria-current] { color: var(--on-action); }
 .service-tab-track a:focus-visible { outline-offset: -3px; }
-.service-tab-track a[aria-current]:focus-visible { outline-color: #cce9ba; }
-.service-pill { position: absolute; inset: 0 auto 0 0; width: var(--active-width, 0px); transform: translateX(var(--active-offset, 0px)); border-radius: 99px; background: var(--forest); opacity: 0; transition: width 320ms var(--motion-ease), transform 320ms var(--motion-ease), opacity 170ms var(--motion-ease); }
+.service-tab-track a[aria-current]:focus-visible { outline-color: light-dark(#cce9ba, var(--dark-canvas)); }
+.service-pill { position: absolute; inset: 0 auto 0 0; width: var(--active-width, 0px); transform: translateX(var(--active-offset, 0px)); border-radius: 99px; background: var(--action); opacity: 0; transition: width 320ms var(--motion-ease), transform 320ms var(--motion-ease), opacity 170ms var(--motion-ease); }
 [data-tab-active] .service-pill { opacity: 1; }
-.svc:nth-child(even) { background: var(--white); }
+.svc:nth-child(even) { background: var(--surface); }
 .svc { padding-block: 112px; }
 .svc-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(30px, 5vw, 80px); }
 .svc:nth-child(even) .svc-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -23,15 +23,15 @@ html:has(.service-tabs) { --service-tabs-height: 57px; scroll-padding-top: calc(
 .svc-copy { display: grid; gap: 16px; justify-items: start; }
 .svc-problem { font-size: clamp(23px, 2.3vw, 36px); font-weight: 560; line-height: 1.19; letter-spacing: -.035em; text-wrap: pretty; }
 .svc-offer { display: grid; gap: 6px; padding-left: 1.1em; color: var(--muted); }
-.svc-offer li::marker { color: var(--forest); }
+.svc-offer li::marker { color: var(--accent); }
 .svc-handoff { display: grid; width: 100%; gap: 8px; }
 .svc-handoff div { display: grid; grid-template-columns: minmax(78px, .32fr) minmax(0, 1fr); gap: 12px; padding-top: 8px; border-top: 1px solid var(--rule); }
-.svc-handoff dt { font-weight: 660; color: var(--forest); }
+.svc-handoff dt { font-weight: 660; color: var(--accent); }
 .svc-handoff dd { color: var(--muted); }
 .svc-price { font-size: .93rem; color: var(--muted); }
-.svc-demo { display: grid; grid-template-rows: auto 1fr; min-height: 420px; gap: 14px; align-self: stretch; padding: clamp(14px, 3vw, 40px); border-radius: 14px; background: #e8eee4; }
+.svc-demo { display: grid; grid-template-rows: auto 1fr; min-height: 420px; gap: 14px; align-self: stretch; padding: clamp(14px, 3vw, 40px); border-radius: 14px; background: var(--surface-tint); }
 .svc-demo-body { display: grid; align-items: center; min-width: 0; }
-.sample-label { color: var(--forest); font: 650 .76rem/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.sample-label { color: var(--accent); font: 650 .76rem/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 @media (max-width: 900px) {
   .svc { padding-block: 72px; }
   .svc-inner, .svc:nth-child(even) .svc-inner { grid-template-columns: minmax(0, 1fr); }

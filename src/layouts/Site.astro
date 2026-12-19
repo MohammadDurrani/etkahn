@@ -6,6 +6,7 @@ import '../styles/site.css';
 import Header from '../components/Header.astro';
 import EnquirySection from '../components/EnquirySection.astro';
 import Footer from '../components/Footer.astro';
+import ThemePreference from '../components/ThemePreference.astro';
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -27,7 +28,7 @@ const organization = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f8f1" />
+    <ThemePreference />
     <link rel="icon" type="image/png" sizes="192x192" href={icon} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />

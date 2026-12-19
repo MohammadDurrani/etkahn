@@ -13,7 +13,7 @@ import { email, services } from '../data/site';
     <label class="visually-hidden" for="contact-email">Email address</label>
     <div class="enquiry-row">
       <input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required />
-      <button type="submit" class="button button-light">Let’s talk <Arrow /></button>
+      <button type="submit" class="button button-light">Send enquiry <Arrow /></button>
     </div>
     <button class="enquiry-toggle" type="button" aria-expanded="false" aria-controls="contact-note-panel">+ Add a note (optional)</button>
     <div id="contact-note-panel" class="enquiry-note" inert>
@@ -33,7 +33,7 @@ import { email, services } from '../data/site';
   </div>
   <noscript>
     <style is:inline>[data-enquiry] form { display: none; }</style>
-    <a class="button" href={`mailto:${email}`}>Let’s talk <Arrow /></a>
+    <a class="button" href={`mailto:${email}`}>Email us <Arrow /></a>
   </noscript>
 </div>
 
@@ -43,20 +43,24 @@ import { email, services } from '../data/site';
     background: linear-gradient(#102e24, #102e24) padding-box,
       conic-gradient(from var(--enquiry-rim-angle), #688678 70%, #c2f5aa 89%, white 94%, #688678) border-box;
   }
-  .enquiry-row:focus-within { box-shadow: 0 0 0 3px #c2f5aa55; }
+  .enquiry-row:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
   .enquiry-row input { flex: 1; min-width: 0; padding: 0 12px; height: 44px; border: none; background: transparent; color: white; font-size: 16px; outline: none; }
   .enquiry-row input::placeholder { color: #c5d5cd; }
   .enquiry-row .button { min-height: 44px; border-radius: 30px; gap: 8px; }
+  .enquiry-row .button:focus-visible { outline-color: var(--deep); outline-offset: -4px; }
+  .enquiry-row .button:disabled { cursor: wait; opacity: .75; }
   .enquiry-toggle { min-height: 44px; padding: 0 16px; border: none; background: transparent; color: #d1e5d6; font-size: 14px; cursor: pointer; }
   .enquiry-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
   .enquiry-note { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--motion-ease); }
   .enquiry-note:not([inert]) { grid-template-rows: 1fr; }
   .enquiry-note > div { overflow: hidden; }
-  .enquiry-note textarea { display: block; width: 100%; min-height: 0; margin: 5px 0; padding: 12px; border: 1px solid #809388; border-radius: 8px; background: var(--white); color: var(--ink); resize: vertical; }
-  .enquiry-note textarea:focus-visible { outline-offset: -4px; }
+  .enquiry-note textarea { display: block; width: 100%; min-height: 0; margin: 5px 0; padding: 12px; border: 1px solid var(--control-border); border-radius: 8px; background: var(--surface); color: var(--text); resize: vertical; }
+  .enquiry-note textarea::placeholder { color: var(--muted); }
+  .enquiry-note textarea:focus-visible { outline-color: light-dark(#517d59, #c3e6b1); outline-offset: -4px; }
   .enquiry-chip { display: inline-flex; align-items: center; gap: 5px; padding-left: 14px; margin-bottom: 12px; border-radius: 99px; color: var(--forest); background: var(--pale); font-weight: 620; }
   .enquiry-chip button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.35rem; line-height: 1; cursor: pointer; }
   .enquiry-chip button:hover { background: #bbd7c1; }
+  .enquiry-chip button:focus-visible { outline-color: var(--forest); outline-offset: -4px; }
   .enquiry-error { color: #ffbdb0; }
   .enquiry-error:not(:empty) { margin-top: 8px; }
   .enquiry-success { display: grid; gap: 10px; justify-items: start; overflow-wrap: anywhere; }

@@ -1,4 +1,5 @@
 export const email = 'hello@etkahn.com';
+export const contactCta = 'Get in touch';
 export const otherService = 'Something else / I’m unsure';
 export const navigation = [
   { href: '/', label: 'Home' },
