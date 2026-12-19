@@ -1,5 +1,5 @@
 export const RESPONSE_TIME = 'Instant, Always.';
-export const WHATSAPP_NUMBER = '+923439855566';
+export const WHATSAPP_NUMBER = '+923350071888';
 export const MESSENGER_PAGE = '';
 export const INSTAGRAM_HANDLE = '@etkahn';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/etkahn/';
