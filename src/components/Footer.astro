@@ -2,6 +2,8 @@
 import Brand from './Brand.astro';
 import Arrow from './Arrow.astro';
 import Appearance from './Appearance.astro';
+import ChannelIcon from './ChannelIcon.astro';
+import { socialLinks } from '../data/content';
 import { email, navigation } from '../data/site';
 ---
 <footer class="site-footer">
@@ -11,9 +13,23 @@ import { email, navigation } from '../data/site';
         <Brand />
         <p>We shape software around the way you work.</p>
       </div>
-      <nav aria-label="Footer navigation">
-        <div>{navigation.slice(1).map(({ href, label }) => <a href={href}>{label}</a>)}</div>
-      </nav>
+      <div>
+        <nav aria-label="Footer navigation">
+          <div>{navigation.slice(1).map(({ href, label }) => <a href={href}>{label}</a>)}</div>
+        </nav>
+        <div class="footer-socials">
+          <p class="micro">Find us on</p>
+          <ul role="list">
+            {socialLinks.map(({ icon, label, href }) => href && (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`}>
+                  <ChannelIcon icon={icon} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <div class="footer-contact">
         <a href={`mailto:${email}`} class="text-link">{email} <Arrow /></a>
         <div><Appearance placement="footer" /></div>
@@ -22,3 +38,11 @@ import { email, navigation } from '../data/site';
     <div class="footer-base micro"><span>© {new Date().getFullYear()} Etkahn</span><span>Software &amp; technology studio</span></div>
   </div>
 </footer>
+
+<style>
+  .footer-socials { text-align: center; }
+  .footer-socials ul { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; margin-top: 4px; }
+  .footer-socials a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 5px; color: var(--accent); }
+  .footer-socials a:hover { background: var(--surface-highlight); }
+  .footer-socials a:focus-visible { outline-offset: -2px; }
+</style>

@@ -28,7 +28,7 @@ visual: { type: 'image', src: '/media/projects/example.webp', alt: 'A descriptio
 previewVisual: { src: '/media/projects/example-preview.webp', alt: '' },
 ```
 
-For a private project, set `visual` to a schematic with a `hub` and `nodes`. Without a custom preview, cards use the project image or a compact graphic for schematics. Keep the subject centered in preview artwork so it works in both wide and taller cards. Set `featuredProjectId` to switch the feature. The ERP project is eligible for the feature once its approved copy is present and written approval is recorded in `src/data/content.ts`.
+For a private project, set `visual` to a schematic with a `hub` and `nodes`. Without a custom preview, cards use the project image or a compact graphic for schematics. Keep the subject centered in preview artwork so it works in both wide and taller cards. The first entry in `projects` is featured.
 
 ## Contact delivery
 

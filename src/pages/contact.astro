@@ -1,21 +1,18 @@
 ---
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
+import ChannelIcon from '../components/ChannelIcon.astro';
 import { email } from '../data/site';
-import { BOOKING_URL, FACEBOOK_URL, INSTAGRAM_HANDLE, LINKEDIN_URL, MESSENGER_PAGE, WHATSAPP_NUMBER } from '../data/content';
+import { BOOKING_URL, MESSENGER_PAGE, socialLinks } from '../data/content';
 
 const booking = BOOKING_URL ? URL.parse(BOOKING_URL.startsWith('https://') ? BOOKING_URL : 'https://' + BOOKING_URL) : null;
 const sameContact = booking && ['etkahn.com', 'www.etkahn.com'].includes(booking.hostname) && booking.pathname.replace(/\/$/, '') === '/contact';
-const whatsapp = WHATSAPP_NUMBER.replace(/\D/g, '');
 const channels = [
-  { icon: 'whatsapp', label: 'WhatsApp', href: whatsapp && 'https://wa.me/' + whatsapp },
-  { icon: 'linkedin', label: 'LinkedIn', href: LINKEDIN_URL },
-  { icon: 'instagram', label: 'Instagram', href: INSTAGRAM_HANDLE && 'https://ig.me/m/' + encodeURIComponent(INSTAGRAM_HANDLE.replace(/^@/, '')) },
-  { icon: 'facebook', label: 'Facebook', href: FACEBOOK_URL },
+  ...socialLinks,
   { icon: 'messenger', label: 'Messenger', href: MESSENGER_PAGE && 'https://m.me/' + encodeURIComponent(MESSENGER_PAGE) },
   { icon: 'calendar', label: 'Book a call', href: booking && !sameContact && booking.href },
   { icon: 'email', label: email, href: 'mailto:' + email },
-];
+] as const;
 ---
 <Site title="Contact — Etkahn" description="Get in touch with Etkahn about a website, a tool for your team, an automation, or a repair.">
   <section class="wrap contact">
@@ -27,25 +24,7 @@ const channels = [
           <li>
             <a href={href} target={icon === 'email' ? undefined : '_blank'} rel={icon === 'email' ? undefined : 'noopener noreferrer'}>
               <span class="channel-icon">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                  {icon === 'whatsapp' && <>
-                    <path d="M20.7 11.8a8.6 8.6 0 0 1-12.8 7.6l-4.6 1.2 1.2-4.5A8.6 8.6 0 1 1 20.7 11.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-                    <path d="M8.9 7.5c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.2.6l-.6.7c.7 1.3 1.9 2.4 3.4 3l.7-.9c.2-.2.4-.3.6-.2l1.8.9c.3.1.4.3.3.7-.1.8-.8 1.5-1.7 1.6-2.8.4-7.4-3.3-7.4-6.2 0-1.2.7-2.5 1.8-2.5Z" fill="currentColor" />
-                  </>}
-                  {icon === 'linkedin' && <path fill="currentColor" d="M19.4 3H4.6C3.7 3 3 3.7 3 4.5v15c0 .8.7 1.5 1.6 1.5h14.8c.9 0 1.6-.7 1.6-1.5v-15c0-.8-.7-1.5-1.6-1.5ZM8.5 18.3H5.8V9.7h2.7v8.6ZM7.1 8.5a1.5 1.5 0 1 1 0-3.1 1.5 1.5 0 0 1 0 3.1Zm11.2 9.8h-2.7v-4.2c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1v4.3H10V9.7h2.5v1.2h.1c.3-.6 1.2-1.4 2.5-1.4 2.7 0 3.2 1.7 3.2 3.9v4.9Z" />}
-                  {icon === 'instagram' && <>
-                    <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
-                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
-                    <circle cx="17.3" cy="6.8" r="1.2" fill="currentColor" />
-                  </>}
-                  {icon === 'facebook' && <path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 22 12Z" />}
-                  {icon === 'messenger' && <>
-                    <path d="M12 3a9 9 0 0 0-5.5 16.1V22l2.8-1.6A9 9 0 1 0 12 3Z" fill="currentColor" />
-                    <path d="m6.8 14.8 4-4.2 2.6 2.1 3.8-2.1-4 4.3-2.6-2.1-3.8 2Z" fill="var(--canvas)" />
-                  </>}
-                  {icon === 'calendar' && <path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />}
-                  {icon === 'email' && <path d="M3.5 6h17v12h-17zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />}
-                </svg>
+                <ChannelIcon icon={icon} size={17} />
               </span>
               <span>{label}{icon !== 'email' && <span class="visually-hidden"> (opens in a new tab)</span>}</span>
               <Arrow />
@@ -58,13 +37,12 @@ const channels = [
 </Site>
 
 <style>
-  .contact { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding-top: clamp(36px, 6vw, 84px); }
+  .contact { display: flex; flex-direction: column; gap: 24px; padding-top: clamp(36px, 6vw, 84px); }
   h1 { font-size: clamp(46px, 5vw, 72px); }
   p { color: var(--muted); font-size: 16px; }
   .contact-channels { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; margin-top: 8px; }
   a { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 550; color: var(--accent); }
   a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .channel-icon { display: grid; }
-  svg { width: 17px; height: 17px; }
   a > :global(.arrow) { width: 13px; height: 13px; flex-basis: 13px; }
 </style>

@@ -5,14 +5,16 @@ const routes = [
   'M220 190C150 190 108 180 108 136', 'M320 166V136', 'M420 190C490 190 532 180 532 136',
   'M220 230C150 230 108 240 108 284', 'M320 254V284', 'M420 230C490 230 532 240 532 284',
 ];
+const slots = nodes.length === 4 ? [0, 2, 3, 5] : nodes.map((_, index) => index);
+const viewBox = !animated && nodes.length <= 3 ? '0 26 640 274' : '0 0 640 420';
 ---
 <figure class="schematic" data-schematic={animated ? '' : undefined}>
-  <svg class="schematic-desktop" viewBox="0 0 640 420" role="group" aria-label={'Schematic of ' + hub}>
+  <svg class="schematic-desktop" viewBox={viewBox} role="group" aria-label={'Schematic of ' + hub}>
     <rect x="220" y="166" width="200" height="88" rx="12" fill="#cce9ba" />
     <text class="hub" x="320" y="210">{hub}</text>
     {nodes.map((node, index) => {
-      const [x, y] = positions[index];
-      const route = routes[index];
+      const [x, y] = positions[slots[index]];
+      const route = routes[slots[index]];
       return <g class="branch">
         <path class="route" d={route} pathLength="1" />
         {animated && <circle class="traveller" r="3" style={{ '--path': 'path("' + route + '")', '--delay': (900 + index * 400) + 'ms' }} />}

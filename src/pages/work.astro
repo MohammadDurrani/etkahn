@@ -15,10 +15,13 @@ const others = projects.filter((project) => project.id !== featured.id);
   <div class="wrap work-examples">
     <article id={featured.id} class="work-feature dark">
       <div class="work-feature-copy">
-        <p class="work-kind">{featured.kind}</p>
+        <div class="work-meta">
+          {featured.status && <span>{featured.status}</span>}
+          {featured.categories.map((category) => <span>{category}</span>)}
+        </div>
         <h2>{featured.name}</h2>
-        <p class="lead">{featured.summary} {featured.did}</p>
-        <a class="button button-light" href={'/work/' + featured.id}>Read the story <Arrow /></a>
+        <p class="lead">{featured.teaser}</p>
+        <a class="button button-light" href={'/work/' + featured.id}>Read the case study <Arrow /></a>
       </div>
       <div class="work-feature-visual"><ProjectMedia project={featured} animated eager /></div>
     </article>
@@ -26,11 +29,14 @@ const others = projects.filter((project) => project.id !== featured.id);
       {others.map((project) => (
         <article id={project.id} class="work-card">
           <a href={'/work/' + project.id}>
-              <div class="work-card-media"><ProjectMedia project={project} preview /></div>
+            <div class="work-card-media"><ProjectMedia project={project} preview /></div>
             <div class="work-card-copy">
               <h2>{project.name} <Arrow /></h2>
               <p>{project.teaser}</p>
-              <div class="work-meta"><span>{project.kind}</span>{project.status && <span>{project.status}</span>}</div>
+              <div class="work-meta">
+                {project.status && <span>{project.status}</span>}
+                {project.categories.map((category) => <span>{category}</span>)}
+              </div>
             </div>
           </a>
         </article>

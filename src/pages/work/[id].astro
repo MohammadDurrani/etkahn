@@ -9,22 +9,66 @@ export function getStaticPaths() {
   return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 const { project } = Astro.props as { project: Project };
+const sections = project.story.map((section) => ({
+  ...section,
+  id: section.title?.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+}));
+const chapters = sections.filter((section) => section.title);
 ---
-<Site title={project.name + ' — Work | Etkahn'} description={project.summary}>
-  <article>
+<Site title={project.seo.title} description={project.seo.description}>
+  <article class="case-study">
     <header class="wrap case-hero">
-      <a class="text-link" href={'/work#' + project.id}>Back to work</a>
-      <p class="work-kind">{project.kind}</p>
-      <h1>{project.name}</h1>
-      <p class="lead">{project.summary}</p>
-      <div class="case-visual"><ProjectMedia project={project} animated eager /></div>
+      <a class="text-link case-back" href={'/work#' + project.id}><Arrow diagonal={false} /> All work</a>
+      <div class="case-hero-grid">
+        <div class="case-hero-copy">
+          <p class="case-client">{project.name}</p>
+          <h1>{project.headline}</h1>
+          <ul class="case-meta" role="list">
+            {project.categories.map((category) => <li>{category}</li>)}
+          </ul>
+          {project.status && <p class="case-status">{project.status}</p>}
+        </div>
+        <div class:list={['case-visual', `case-visual-${project.visual.type}`]}>
+          <ProjectMedia project={project} eager />
+        </div>
+      </div>
     </header>
-    <div class="wrap case-story">
-      <section><h2>The problem</h2><p>{project.problem}</p></section>
-      <section><h2>What we did</h2><p>{project.did}</p></section>
-      {project.changed && <section><h2>What changed</h2><p>{project.changed}</p></section>}
-      {project.note && <p class="case-note">{project.note}</p>}
-      {project.website && <a class="text-link" href={project.website}>Visit the website <Arrow /></a>}
+    <div class="wrap case-layout">
+      <section class="case-outcome" aria-labelledby="case-outcome-title">
+        <h2 id="case-outcome-title">The outcome</h2>
+        <p>{project.outcome}</p>
+      </section>
+      {['desktop', 'mobile'].map((layout) => {
+        const Contents = layout === 'mobile' ? 'details' : 'div';
+        return <Contents class:list={['case-contents', `case-contents-${layout}`]}>
+          {layout === 'mobile' ? <summary>In this case study</summary> : <p>In this case study</p>}
+          <nav aria-label="Case study contents">
+            <ul role="list">
+              {chapters.map(({ id, title }) => <li><a href={'#' + id}>{title}</a></li>)}
+            </ul>
+          </nav>
+        </Contents>;
+      })}
+      <div class="case-story">
+        <div class="case-prose">
+          {sections.map(({ id, title, paragraphs }) => {
+            const Section = title ? 'section' : 'div';
+            return (
+              <Section>
+                {title && <h2 id={id} tabindex="-1">{title}</h2>}
+                {paragraphs.map((paragraph) => Array.isArray(paragraph)
+                  ? <ul class="case-list">{paragraph.map((item) => <li>{item}</li>)}</ul>
+                  : <p>{paragraph}</p>)}
+              </Section>
+            );
+          })}
+        </div>
+        <section class="case-capabilities">
+          <h2>Demonstrated capabilities</h2>
+          <ul>{project.capabilities.map((capability) => <li>{capability}</li>)}</ul>
+          {project.website && <a class="text-link" href={project.website.href}>{project.website.label} <Arrow /></a>}
+        </section>
+      </div>
     </div>
   </article>
 </Site>

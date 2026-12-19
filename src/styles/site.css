@@ -102,7 +102,7 @@ ol, ul { margin: 0; padding: 0; }
 
 .footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; padding-block: 45px; border-block-end: 1px solid var(--rule); }
 .footer-main p { color: var(--muted); margin-top: 12px; }
-.footer-main nav div { display: flex; flex-wrap: wrap; gap: 3px 17px; }
+.footer-main nav div { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 17px; }
 .footer-main nav a { font-size: .9rem; padding-block: 8px; }
 .footer-main nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-contact { justify-self: end; }
