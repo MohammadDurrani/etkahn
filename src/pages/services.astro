@@ -5,18 +5,38 @@ import WebsiteDemo from '../components/demos/WebsiteDemo.astro';
 import SoftwareDemo from '../components/demos/SoftwareDemo.astro';
 import AutomationDemo from '../components/demos/AutomationDemo.astro';
 import SupportDemo from '../components/demos/SupportDemo.astro';
-import { contactCta, services } from '../data/site';
+import { contactCta, engagementModels, howWeWork, services, workflowAudit } from '../data/site';
 import { STARTING_PRICES } from '../data/content';
 import '../styles/services.css';
 
 const demos = { websites: WebsiteDemo, software: SoftwareDemo, integrations: AutomationDemo, support: SupportDemo };
 ---
-<Site title="Services — Etkahn" description="Websites, internal tools, automation, and technical support. See what we do and try each service with sample data.">
+<Site title="Services — Etkahn" description="Workflow audits, websites, business software, automation, and rescue and care. See how we work and try each service with sample data.">
   <section class="page-hero dark svc-hero">
     <div class="wrap page-hero-inner">
       <div class="page-heading">
-        <h1>Build, connect,<br /> <em>and improve.</em></h1>
-        <p class="lead">Bring us the page, the process, or the piece of software that’s causing trouble.</p>
+        <h1>Find the problem.<br /> <em>Fix it. Keep it working.</em></h1>
+        <p class="lead">Bring us the page, the process or the piece of software that’s causing trouble.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id={workflowAudit.id} class="svc-audit" aria-labelledby="audit-heading">
+    <div class="wrap svc-audit-inner">
+      <div class="svc-audit-head">
+        <span class="micro">Start here / 01</span>
+        <h2 id="audit-heading">{workflowAudit.label}</h2>
+        <p class="svc-problem">{workflowAudit.problem}</p>
+        <p class="svc-intro">{workflowAudit.intro}</p>
+        {STARTING_PRICES && <p class="svc-price">{STARTING_PRICES}</p>}
+        <a class="button" href={'/contact?service=' + workflowAudit.id}>{contactCta} <Arrow /></a>
+      </div>
+      <div class="svc-audit-card">
+        <ul class="svc-offer" role="list">{workflowAudit.offer.map((item) => <li>{item}</li>)}</ul>
+        <dl class="svc-handoff">
+          <div><dt>You give us</dt><dd>{workflowAudit.give}</dd></div>
+          <div><dt>You get</dt><dd>{workflowAudit.get}</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -35,8 +55,9 @@ const demos = { websites: WebsiteDemo, software: SoftwareDemo, integrations: Aut
         <section id={service.id} class="svc" aria-labelledby={service.id + '-heading'}>
           <div class="wrap svc-inner">
             <div class="svc-copy">
-              <h2 id={service.id + '-heading'}>{service.label}</h2>
+              <h2 id={service.id + '-heading'}>{service.title}</h2>
               <p class="svc-problem">{service.problem}</p>
+              <p class="svc-intro">{service.intro}</p>
               <ul class="svc-offer" role="list">{service.offer.map((item) => <li>{item}</li>)}</ul>
               <dl class="svc-handoff">
                 <div><dt>You give us</dt><dd>{service.give}</dd></div>
@@ -54,6 +75,27 @@ const demos = { websites: WebsiteDemo, software: SoftwareDemo, integrations: Aut
       );
     })}
   </div>
+
+  <section class="svc-ways" aria-labelledby="how-we-work-heading">
+    <div class="wrap svc-ways-inner">
+      <div class="svc-ways-block">
+        <h2 id="how-we-work-heading">{howWeWork.heading}</h2>
+        <p class="svc-ways-lead">{howWeWork.body}</p>
+      </div>
+      <div class="svc-ways-block" aria-labelledby="ways-heading">
+        <h2 id="ways-heading">{engagementModels.heading}</h2>
+        <dl class="svc-models">
+          {engagementModels.options.map((option) => (
+            <div>
+              <dt>{option.title}</dt>
+              <dd>{option.detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="svc-handover-note">{engagementModels.handover}</p>
+      </div>
+    </div>
+  </section>
 </Site>
 <script>
   const tabs = document.querySelector<HTMLElement>('.service-tabs')!;

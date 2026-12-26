@@ -1,9 +1,9 @@
 ---
 import Arrow from './Arrow.astro';
-import { email, services } from '../data/site';
+import { email, services, workflowAudit } from '../data/site';
 
 ---
-<div class="enquiry" data-enquiry data-services={JSON.stringify(services.map(({ id, label }) => [id, label]))}>
+<div class="enquiry" data-enquiry data-services={JSON.stringify([[workflowAudit.id, workflowAudit.label], ...services.map(({ id, label }) => [id, label])])}>
   <form action="/api/contact" method="post">
     <div class="enquiry-chip" hidden>
       <span data-service-label></span>
